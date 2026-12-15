@@ -37,6 +37,21 @@ When asked for options, give at most **two hook variants** for the same body, no
 Every week TeamRed publishes **two posts and one meme**, each on a different service, all with a PowerPoint visual. Suggested days: post 1 early in the week (timely), post 2 mid-week (service education), the meme on Friday. Run it with `/weekly-posts`.
 
 ## Meme posts
+**What makes a meme work** (follow this before anything else):
+- **The template carries the joke.** Pick the template whose usual meaning *is* the joke (Drake = "no to this, yes to that", Distracted Boyfriend = "tempted by the new thing, neglecting the important one", Domino Effect = "tiny cause, huge effect", Expanding Brain = "ironically 'smarter' steps"). If you need to explain the template, it's the wrong one.
+- **Few words.** 1–6 words per slot. Nouns and short phrases, not sentences. A caption on top only when the template needs a setup (e.g. "“It's just one reused password.”"), and no punchline line under the image unless it's funnier with it.
+- **Instantly recognisable.** A pentester, developer or IT manager should get it in two seconds because it has happened to them.
+- **No lecture in the image.** The lesson goes in the post caption, never on the meme.
+- **Test:** read only the slot texts aloud. If it isn't obviously funny or true, rewrite it.
+
+Good examples:
+- Distracted Boyfriend: "Dev team" looking at "New AI feature", ignoring "Last quarter's pentest findings".
+- Drake: rejects "Fixing the vulnerability", prefers "Marking it 'accepted risk'".
+- Domino Effect, caption "“It's just one reused password.”": small "The VPN account", big "Domain Admin".
+- Expanding Brain, caption "Choosing a password:": "password" → "Password1" → "P@ssw0rd2026!" → "Long passphrase + MFA".
+
+Bad (don't): four-step technical chains on a domino, sentences in slots, captions plus punchlines that explain the joke.
+
 - **The visual carries the joke.** The caption is short: 30–80 words, a one-line hook that sets up the situation, one or two lines with the true point, then a soft CTA (the service page, or "Tag the developer who said this"). 2–3 hashtags.
 - **Humour rules:** laugh at situations everyone in IT recognises, never at a person, a role in a demeaning way, a company, a client or a breach victim. No fear, no shaming.
 - **It must be true.** The punchline teaches one correct security point that a pentester would agree with. If the joke needs an exaggeration that makes it wrong, drop the joke.

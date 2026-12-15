@@ -1,37 +1,490 @@
 {
-  "_about": "Curated Imgflip meme templates for TeamRed memes. Images are NOT stored here: scripts/meme.cjs downloads them from Imgflip when a post is made. Slots are percentages of the image (x, y, w, h). kind 'fill' = black text in a blank area of the template; kind 'label' = white box with a black border placed over the picture (as in the Domino Effect reference). 'to' = optional arrow target [x, y] in percent. Any other Imgflip template can be used by id with slots written by hand.",
+  "_about": "Curated Imgflip meme templates for TeamRed memes. Images are NOT stored here: scripts/meme.cjs downloads them from Imgflip when a post is made. Slots are percentages of the image (x, y, w, h). kind 'fill' = black text in a blank area of the template; kind 'label' = white box with a black border placed over the picture (as in the Domino Effect reference). 'to' = optional arrow target [x, y] in percent. Any other Imgflip template can be used by id with slots written by hand. Slot text: 1-6 words. The template's usual meaning carries the joke; see linkedin-writing > Meme posts.",
   "templates": [
-    {"id": "181913649", "name": "Drake Hotline Bling", "use": "Rejecting the bad practice (top), preferring the good one (bottom).",
-     "slots": [{"kind": "fill", "x": 50, "y": 0, "w": 50, "h": 50, "role": "rejected"}, {"kind": "fill", "x": 50, "y": 50, "w": 50, "h": 50, "role": "preferred"}]},
-    {"id": "162372564", "name": "Domino Effect", "use": "A tiny trigger that topples something huge.",
-     "slots": [{"kind": "label", "x": 58, "y": 70, "w": 38, "h": 16, "to": [52, 90], "role": "small trigger"}, {"kind": "label", "x": 34, "y": 3, "w": 34, "h": 14, "to": [22, 22], "role": "huge consequence"}]},
-    {"id": "93895088", "name": "Expanding Brain", "use": "Four levels from naive to enlightened (the last one is the right practice).",
-     "slots": [{"kind": "fill", "x": 1, "y": 0, "w": 47, "h": 25}, {"kind": "fill", "x": 1, "y": 25.5, "w": 47, "h": 25}, {"kind": "fill", "x": 1, "y": 51, "w": 47, "h": 24}, {"kind": "fill", "x": 1, "y": 75.5, "w": 47, "h": 24.5}]},
-    {"id": "87743020", "name": "Two Buttons", "use": "Two tempting choices that conflict; the sweating person is who has to choose.",
-     "slots": [{"kind": "label", "x": 4, "y": 4, "w": 44, "h": 13, "to": [31, 25], "role": "button 1"}, {"kind": "label", "x": 52, "y": 2, "w": 44, "h": 13, "to": [67, 22], "role": "button 2"}, {"kind": "label", "x": 8, "y": 86, "w": 84, "h": 10, "role": "person"}]},
-    {"id": "112126428", "name": "Distracted Boyfriend", "use": "Someone tempted by a shiny new thing while neglecting what matters.",
-     "slots": [{"kind": "label", "x": 8, "y": 62, "w": 32, "h": 13, "role": "shiny new thing (woman in red)"}, {"kind": "label", "x": 44, "y": 14, "w": 30, "h": 13, "role": "who is distracted"}, {"kind": "label", "x": 68, "y": 66, "w": 30, "h": 13, "role": "what they neglect"}]},
-    {"id": "131940431", "name": "Gru's Plan", "use": "A plan whose third step backfires; the fourth repeats the third.",
-     "slots": [{"kind": "fill", "x": 27, "y": 6, "w": 20, "h": 40}, {"kind": "fill", "x": 77, "y": 6, "w": 20, "h": 40}, {"kind": "fill", "x": 27, "y": 56, "w": 20, "h": 40}, {"kind": "fill", "x": 77, "y": 56, "w": 20, "h": 40}]},
-    {"id": "55311130", "name": "This Is Fine", "use": "Pretending everything is fine while it obviously isn't.",
-     "slots": [{"kind": "label", "x": 3, "y": 6, "w": 42, "h": 16, "role": "the fire"}, {"kind": "label", "x": 6, "y": 76, "w": 40, "h": 16, "role": "the dog"}]},
-    {"id": "100777631", "name": "Is This A Pigeon", "use": "Confidently mislabelling something.",
-     "slots": [{"kind": "label", "x": 60, "y": 8, "w": 36, "h": 11, "to": [76, 22], "role": "the butterfly (the thing)"}, {"kind": "label", "x": 4, "y": 52, "w": 38, "h": 11, "role": "the person"}, {"kind": "label", "x": 6, "y": 86, "w": 88, "h": 10, "role": "Is this ...?"}]},
-    {"id": "124822590", "name": "Left Exit 12 Off Ramp", "use": "Swerving to the risky option at the last second.",
-     "slots": [{"kind": "label", "x": 24, "y": 12, "w": 22, "h": 17, "role": "straight on (sensible)"}, {"kind": "label", "x": 49, "y": 12, "w": 24, "h": 17, "role": "exit (risky)"}, {"kind": "label", "x": 14, "y": 74, "w": 44, "h": 12, "role": "the car (who swerves)"}]},
-    {"id": "533936279", "name": "Bell Curve", "use": "Beginners and experts agree on a simple truth; the middle overcomplicates it.",
-     "slots": [{"kind": "label", "x": 0, "y": 38, "w": 30, "h": 15, "role": "left"}, {"kind": "label", "x": 54, "y": 4, "w": 34, "h": 15, "role": "middle"}, {"kind": "label", "x": 70, "y": 34, "w": 30, "h": 15, "role": "right"}]},
-    {"id": "110133729", "name": "Spider-Man Pointing at Spider-Man", "use": "Two parties blaming each other for the same thing.",
-     "slots": [{"kind": "label", "x": 4, "y": 76, "w": 40, "h": 14, "role": "left"}, {"kind": "label", "x": 56, "y": 76, "w": 40, "h": 14, "role": "right"}]},
-    {"id": "145139900", "name": "Scooby Doo Mask Reveal", "use": "What it looks like vs what it really is.",
-     "slots": [{"kind": "label", "x": 2, "y": 30, "w": 34, "h": 10, "role": "the mask"}, {"kind": "label", "x": 2, "y": 80, "w": 34, "h": 10, "role": "the real face"}]},
-    {"id": "226297822", "name": "Panik Kalm Panik", "use": "Panic, relief, then a worse panic.",
-     "slots": [{"kind": "fill", "x": 1, "y": 0, "w": 46, "h": 33}, {"kind": "fill", "x": 1, "y": 33.5, "w": 46, "h": 33}, {"kind": "fill", "x": 1, "y": 67, "w": 46, "h": 33}]},
-    {"id": "188390779", "name": "Woman Yelling At Cat", "use": "An angry accusation and a calm, unbothered reply.",
-     "slots": [{"kind": "fill", "x": 0, "y": 0, "w": 49, "h": 14, "role": "woman"}, {"kind": "fill", "x": 51, "y": 0, "w": 49, "h": 14, "role": "cat"}]},
-    {"id": "1035805", "name": "Boardroom Meeting Suggestion", "use": "The one sensible suggestion gets thrown out of the window.",
-     "slots": [{"kind": "fill", "x": 26, "y": 1, "w": 65, "h": 9}, {"kind": "fill", "x": 4, "y": 38.5, "w": 21, "h": 7}, {"kind": "fill", "x": 33, "y": 38.5, "w": 16, "h": 7}, {"kind": "fill", "x": 61, "y": 38, "w": 28, "h": 9}]},
-    {"id": "195515965", "name": "Clown Applying Makeup", "use": "Four steps of increasingly bad decisions.",
-     "slots": [{"kind": "fill", "x": 1, "y": 0, "w": 54, "h": 25}, {"kind": "fill", "x": 1, "y": 25, "w": 54, "h": 25}, {"kind": "fill", "x": 1, "y": 50, "w": 54, "h": 25}, {"kind": "fill", "x": 1, "y": 75, "w": 54, "h": 25}]}
+    {
+      "id": "181913649",
+      "name": "Drake Hotline Bling",
+      "use": "Rejecting the bad practice (top), preferring the good one (bottom).",
+      "slots": [
+        {
+          "kind": "fill",
+          "x": 50,
+          "y": 0,
+          "w": 50,
+          "h": 50,
+          "role": "rejected"
+        },
+        {
+          "kind": "fill",
+          "x": 50,
+          "y": 50,
+          "w": 50,
+          "h": 50,
+          "role": "preferred"
+        }
+      ],
+      "example": "Rejects \"Fixing the vulnerability\"; prefers \"Marking it \\\"accepted risk\\\"\""
+    },
+    {
+      "id": "162372564",
+      "name": "Domino Effect",
+      "use": "A tiny trigger that topples something huge.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 58,
+          "y": 70,
+          "w": 38,
+          "h": 16,
+          "to": [
+            52,
+            90
+          ],
+          "role": "small trigger"
+        },
+        {
+          "kind": "label",
+          "x": 34,
+          "y": 3,
+          "w": 34,
+          "h": 14,
+          "to": [
+            22,
+            22
+          ],
+          "role": "huge consequence"
+        }
+      ],
+      "example": "Caption \"It's just one reused password.\" Small: \"The VPN account\". Big: \"Domain Admin\"."
+    },
+    {
+      "id": "93895088",
+      "name": "Expanding Brain",
+      "use": "Four levels from naive to enlightened (the last one is the right practice).",
+      "slots": [
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 0,
+          "w": 47,
+          "h": 25
+        },
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 25.5,
+          "w": 47,
+          "h": 25
+        },
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 51,
+          "w": 47,
+          "h": 24
+        },
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 75.5,
+          "w": 47,
+          "h": 24.5
+        }
+      ],
+      "example": "Caption \"Choosing a password:\" password / Password1 / P@ssw0rd2026! / Long passphrase + MFA"
+    },
+    {
+      "id": "87743020",
+      "name": "Two Buttons",
+      "use": "Two tempting choices that conflict; the sweating person is who has to choose.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 4,
+          "y": 4,
+          "w": 44,
+          "h": 13,
+          "to": [
+            31,
+            25
+          ],
+          "role": "button 1"
+        },
+        {
+          "kind": "label",
+          "x": 52,
+          "y": 2,
+          "w": 44,
+          "h": 13,
+          "to": [
+            67,
+            22
+          ],
+          "role": "button 2"
+        },
+        {
+          "kind": "label",
+          "x": 8,
+          "y": 86,
+          "w": 84,
+          "h": 10,
+          "role": "person"
+        }
+      ]
+    },
+    {
+      "id": "112126428",
+      "name": "Distracted Boyfriend",
+      "use": "Someone tempted by a shiny new thing while neglecting what matters.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 8,
+          "y": 62,
+          "w": 32,
+          "h": 13,
+          "role": "shiny new thing (woman in red)"
+        },
+        {
+          "kind": "label",
+          "x": 44,
+          "y": 14,
+          "w": 30,
+          "h": 13,
+          "role": "who is distracted"
+        },
+        {
+          "kind": "label",
+          "x": 68,
+          "y": 66,
+          "w": 30,
+          "h": 13,
+          "role": "what they neglect"
+        }
+      ],
+      "example": "Woman in red: \"New AI feature\". Boyfriend: \"Dev team\". Girlfriend: \"Last quarter's pentest findings\"."
+    },
+    {
+      "id": "131940431",
+      "name": "Gru's Plan",
+      "use": "A plan whose third step backfires; the fourth repeats the third.",
+      "slots": [
+        {
+          "kind": "fill",
+          "x": 27,
+          "y": 6,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "kind": "fill",
+          "x": 77,
+          "y": 6,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "kind": "fill",
+          "x": 27,
+          "y": 56,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "kind": "fill",
+          "x": 77,
+          "y": 56,
+          "w": 20,
+          "h": 40
+        }
+      ]
+    },
+    {
+      "id": "55311130",
+      "name": "This Is Fine",
+      "use": "Pretending everything is fine while it obviously isn't.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 3,
+          "y": 6,
+          "w": 42,
+          "h": 16,
+          "role": "the fire"
+        },
+        {
+          "kind": "label",
+          "x": 6,
+          "y": 76,
+          "w": 40,
+          "h": 16,
+          "role": "the dog"
+        }
+      ]
+    },
+    {
+      "id": "100777631",
+      "name": "Is This A Pigeon",
+      "use": "Confidently mislabelling something.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 60,
+          "y": 8,
+          "w": 36,
+          "h": 11,
+          "to": [
+            76,
+            22
+          ],
+          "role": "the butterfly (the thing)"
+        },
+        {
+          "kind": "label",
+          "x": 4,
+          "y": 52,
+          "w": 38,
+          "h": 11,
+          "role": "the person"
+        },
+        {
+          "kind": "label",
+          "x": 6,
+          "y": 86,
+          "w": 88,
+          "h": 10,
+          "role": "Is this ...?"
+        }
+      ]
+    },
+    {
+      "id": "124822590",
+      "name": "Left Exit 12 Off Ramp",
+      "use": "Swerving to the risky option at the last second.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 24,
+          "y": 12,
+          "w": 22,
+          "h": 17,
+          "role": "straight on (sensible)"
+        },
+        {
+          "kind": "label",
+          "x": 49,
+          "y": 12,
+          "w": 24,
+          "h": 17,
+          "role": "exit (risky)"
+        },
+        {
+          "kind": "label",
+          "x": 14,
+          "y": 74,
+          "w": 44,
+          "h": 12,
+          "role": "the car (who swerves)"
+        }
+      ]
+    },
+    {
+      "id": "533936279",
+      "name": "Bell Curve",
+      "use": "Beginners and experts agree on a simple truth; the middle overcomplicates it.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 0,
+          "y": 38,
+          "w": 30,
+          "h": 15,
+          "role": "left"
+        },
+        {
+          "kind": "label",
+          "x": 54,
+          "y": 4,
+          "w": 34,
+          "h": 15,
+          "role": "middle"
+        },
+        {
+          "kind": "label",
+          "x": 70,
+          "y": 34,
+          "w": 30,
+          "h": 15,
+          "role": "right"
+        }
+      ]
+    },
+    {
+      "id": "110133729",
+      "name": "Spider-Man Pointing at Spider-Man",
+      "use": "Two parties blaming each other for the same thing.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 4,
+          "y": 76,
+          "w": 40,
+          "h": 14,
+          "role": "left"
+        },
+        {
+          "kind": "label",
+          "x": 56,
+          "y": 76,
+          "w": 40,
+          "h": 14,
+          "role": "right"
+        }
+      ]
+    },
+    {
+      "id": "145139900",
+      "name": "Scooby Doo Mask Reveal",
+      "use": "What it looks like vs what it really is.",
+      "slots": [
+        {
+          "kind": "label",
+          "x": 2,
+          "y": 30,
+          "w": 34,
+          "h": 10,
+          "role": "the mask"
+        },
+        {
+          "kind": "label",
+          "x": 2,
+          "y": 80,
+          "w": 34,
+          "h": 10,
+          "role": "the real face"
+        }
+      ]
+    },
+    {
+      "id": "226297822",
+      "name": "Panik Kalm Panik",
+      "use": "Panic, relief, then a worse panic.",
+      "slots": [
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 0,
+          "w": 46,
+          "h": 33
+        },
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 33.5,
+          "w": 46,
+          "h": 33
+        },
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 67,
+          "w": 46,
+          "h": 33
+        }
+      ]
+    },
+    {
+      "id": "188390779",
+      "name": "Woman Yelling At Cat",
+      "use": "An angry accusation and a calm, unbothered reply.",
+      "slots": [
+        {
+          "kind": "fill",
+          "x": 0,
+          "y": 0,
+          "w": 49,
+          "h": 14,
+          "role": "woman"
+        },
+        {
+          "kind": "fill",
+          "x": 51,
+          "y": 0,
+          "w": 49,
+          "h": 14,
+          "role": "cat"
+        }
+      ]
+    },
+    {
+      "id": "1035805",
+      "name": "Boardroom Meeting Suggestion",
+      "use": "The one sensible suggestion gets thrown out of the window.",
+      "slots": [
+        {
+          "kind": "fill",
+          "x": 26,
+          "y": 1,
+          "w": 65,
+          "h": 9
+        },
+        {
+          "kind": "fill",
+          "x": 4,
+          "y": 38.5,
+          "w": 21,
+          "h": 7
+        },
+        {
+          "kind": "fill",
+          "x": 33,
+          "y": 38.5,
+          "w": 16,
+          "h": 7
+        },
+        {
+          "kind": "fill",
+          "x": 61,
+          "y": 38,
+          "w": 28,
+          "h": 9
+        }
+      ]
+    },
+    {
+      "id": "195515965",
+      "name": "Clown Applying Makeup",
+      "use": "Four steps of increasingly bad decisions.",
+      "slots": [
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 0,
+          "w": 54,
+          "h": 25
+        },
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 25,
+          "w": 54,
+          "h": 25
+        },
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 50,
+          "w": 54,
+          "h": 25
+        },
+        {
+          "kind": "fill",
+          "x": 1,
+          "y": 75,
+          "w": 54,
+          "h": 25
+        }
+      ]
+    }
   ]
 }
