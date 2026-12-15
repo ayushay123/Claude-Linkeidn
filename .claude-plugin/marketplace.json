@@ -1,0 +1,17 @@
+{
+  "name": "accedere",
+  "owner": {
+    "name": "Accedere"
+  },
+  "metadata": {
+    "description": "Accedere's internal Claude Code plugins."
+  },
+  "plugins": [
+    {
+      "name": "accedere-linkedin-content",
+      "source": "./accedere-linkedin-content",
+      "description": "Topic selection, research and LinkedIn post writing for Accedere TeamRed, with human approval at each step.",
+      "version": "0.1.0"
+    }
+  ]
+}

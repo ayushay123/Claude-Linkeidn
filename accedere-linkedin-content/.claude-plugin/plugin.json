@@ -1,0 +1,11 @@
+{
+  "name": "accedere-linkedin-content",
+  "version": "0.1.0",
+  "description": "Turns Accedere TeamRed's daily LinkedIn routine into one command: pick a current cybersecurity topic, research and fact-check it, then write the post and an on-brand image brief, with your approval at each step.",
+  "author": {
+    "name": "Accedere"
+  },
+  "homepage": "https://teamred.accedere.io/",
+  "repository": "https://github.com/ayushay123/Claude-Linkeidn",
+  "keywords": ["linkedin", "cybersecurity", "content", "marketing", "accedere", "teamred"]
+}

@@ -1,0 +1,43 @@
+---
+name: linkedin-writing
+description: How to write Accedere TeamRed LinkedIn company posts. It covers the post anatomy (hook, body, takeaway, CTA), length, formatting for the "see more" fold, hashtag and link rules, and a pre-publish checklist. Use when drafting or revising any TeamRed LinkedIn post.
+---
+
+# Writing TeamRed LinkedIn posts
+
+## Anatomy
+1. **Hook (lines 1–2, under ~140 characters before "…see more"):** a sharp claim, a surprising fact with a source, a question a security leader would ask, or a short scenario. No greetings, no "In today's digital world…".
+2. **Context (2–4 short lines):** what happened or why it matters now. Include the date for news.
+3. **Insight (3–6 lines or a short list):** what attackers actually do, and what most organisations miss. This is the expert part, where TeamRed's practitioner view shows.
+4. **Takeaway:** 2–4 practical actions a reader can take this week, with or without Accedere.
+5. **Bridge to TeamRed (1–2 lines):** connect naturally to the specific service. Use at most one approved proof point.
+6. **CTA (1 line):** one action only (service page, whitepaper or "Get Security Audit").
+7. **Hashtags:** 3–5 on the last line.
+
+## Length and formatting
+- 120–250 words for standard posts; up to 300 for deep explainers; 40–80 for greetings and events.
+- One sentence per line or short paragraphs, with a blank line between blocks. Lists use "→" or "•", or up to 3 emoji markers.
+- No markdown (LinkedIn does not render `**bold**` or headings). Write plain text.
+- Spell out acronyms on first use unless the audience is certain to know them (VAPT, OT/SCADA, LLM).
+
+## Links
+- Put the link in the post itself (the company page has used inline links; keep it simple). Use only one link.
+- Use full URLs from the `teamred-company-profile` skill. Never shorten them or invent a path.
+
+## Hashtags
+Choose 3–5: one broad, one or two topical and one brand tag.
+- **Broad:** #CyberSecurity #InfoSec #CyberRisk
+- **Topical (examples):** #PenetrationTesting #VAPT #RedTeam #CloudSecurity #APISecurity #AISecurity #LLMSecurity #OTSecurity #Ransomware #PhishingAwareness #AppSec #DevSecOps #CERTIn
+- **Brand:** #Accedere #TeamRed
+
+## Variants to offer
+When asked for options, give at most **two hook variants** for the same body, not two different posts.
+
+## Pre-publish checklist (run before showing a draft)
+- [ ] The hook works on its own before the fold.
+- [ ] Every fact and statistic has a source in the Sources list; nothing marked `UNVERIFIED` is in the post.
+- [ ] Accedere claims come only from the company profile; no founding year; no client names.
+- [ ] Exactly one CTA and one link, and the link matches the service.
+- [ ] 3–5 hashtags.
+- [ ] The voice matches the brand-guidelines skill: no hype words, no fear-mongering.
+- [ ] The word count is within range.
