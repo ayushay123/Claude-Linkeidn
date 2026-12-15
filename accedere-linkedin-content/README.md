@@ -1,6 +1,6 @@
 # accedere-linkedin-content
 
-A Claude Code plugin that turns Accedere TeamRed's daily LinkedIn routine into one command. It finds a current cybersecurity topic, researches and fact-checks it, then writes the post and builds the image or carousel in the TeamRed house style. You approve at each step.
+A Claude Code plugin that turns Accedere TeamRed's daily LinkedIn routine into one command. It finds a current cybersecurity topic, researches and fact-checks it, then writes the post and builds the visual as a PowerPoint file (.pptx) in the TeamRed house style. You approve at each step.
 
 ## Install
 
@@ -22,9 +22,9 @@ A Claude Code plugin that turns Accedere TeamRed's daily LinkedIn routine into o
 2. **Content preparator** researches it and checks every fact against sources. Anything it can't verify is excluded from the post.
 3. **LinkedIn post maker** writes the post (hook, body, CTA, 3–5 hashtags), an alternative hook and an image brief. You approve it or ask for changes.
 4. The approved draft is saved to `drafts/YYYY-MM-DD-<topic>.md` in your current folder.
-5. **Visual designer** builds the image from the layout library, renders it, checks it and shows it to you. You approve it or ask for changes. The PNG (or the PDF for a carousel) is saved next to the draft.
+5. **Visual designer** builds the image from the layout library, renders it, checks it and shows it to you. You approve it or ask for changes. The `.pptx` is saved next to the draft: one slide per image or carousel slide, with editable text and the post in the speaker notes.
 
-Publishing to LinkedIn happens outside the plugin: paste the post and upload the image or PDF.
+Publishing to LinkedIn happens outside the plugin: paste the post and upload the `.pptx` (LinkedIn accepts it as a document post).
 
 ## What's inside
 
@@ -38,7 +38,7 @@ Publishing to LinkedIn happens outside the plugin: paste the post and upload the
 | `skills/visual-design` | Layout catalogue (when to use each), design and realism rules, render steps |
 | `assets/layouts/` | 9 HTML layouts: carousel, service spotlight, scenario breakdown, checklist, stat, myth vs reality, point of view, event, greeting |
 | `assets/` | Design system CSS, Quicksand fonts (OFL), Lucide icons (ISC), Accedere logo |
-| `scripts/render.cjs` | Renders a layout to PNG/PDF and runs alignment, font and overlap checks |
+| `scripts/render.cjs` | Renders a layout to an editable `.pptx` and runs alignment, font and overlap checks |
 | `skills/teamred-company-profile` | Services, URLs, approved proof points, CTAs: the only source for claims about Accedere |
 | `skills/brand-guidelines` | Voice, the black/red TeamRed look, realism and colour rules |
 | `skills/cybersecurity-research` | Source tiers, recency and fact-check rules |
@@ -53,10 +53,12 @@ After editing, bump `version` in `.claude-plugin/plugin.json` and in the root `.
 
 ## Requirements
 - Claude Code with web search available (built in). No API keys are needed.
-- For images: Node.js and Playwright with Chromium:
+- For visuals: Node.js, Playwright with Chromium, and pptxgenjs:
 
 ```bash
-npm install -g playwright && npx playwright install chromium
+npm install -g playwright pptxgenjs && npx playwright install chromium
 ```
 
-To render a layout by hand: `node scripts/render.cjs assets/layouts/checklist-portrait.html out/checklist`.
+- To view or edit the `.pptx` with the right typeface, install the three Quicksand fonts in `assets/fonts/ttf/` (free, SIL Open Font License).
+
+To render a layout by hand: `node scripts/render.cjs assets/layouts/checklist-portrait.html out/checklist` (writes `out/checklist.pptx`).

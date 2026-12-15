@@ -4,7 +4,7 @@ This repository is a Claude Code plugin marketplace for Accedere.
 
 | Plugin | What it does |
 |---|---|
-| [`accedere-linkedin-content`](accedere-linkedin-content/) | `/generate-post`: topic selection, fact-checked research and LinkedIn posts with rendered images and carousels for Accedere TeamRed |
+| [`accedere-linkedin-content`](accedere-linkedin-content/) | `/generate-post`: topic selection, fact-checked research and LinkedIn posts with editable PowerPoint visuals for Accedere TeamRed |
 
 ## Install
 

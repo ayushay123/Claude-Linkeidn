@@ -1,5 +1,5 @@
 ---
-description: Create an Accedere TeamRed LinkedIn post. Picks a topic, researches it, writes the post and builds the image or carousel, with your approval at each step.
+description: Create an Accedere TeamRed LinkedIn post. Picks a topic, researches it, writes the post and builds the visual as a PowerPoint file, with your approval at each step.
 argument-hint: "[optional theme, e.g. ransomware | AI | India | cloud]"
 allowed-tools: Agent, Read, Write, Edit, Glob, Grep, Bash(mkdir:*), Bash(ls:*), Bash(date:*)
 ---
@@ -95,7 +95,7 @@ Call the **visual-designer** agent (`accedere-linkedin-content:visual-designer`)
 
 **Stop and wait.** For changes, call visual-designer again with the feedback and the same base name. Repeat until approved. Then update the draft's `format:` field to the layout actually used.
 
-Finish with one line: what to upload (the `.png`, or the `.pdf` for a carousel), plus the alt text. Publishing to LinkedIn is done outside this plugin. Suggest copying the published post into `brand-guidelines/past-posts/` so future posts learn from it.
+Finish with one line: the `.pptx` path (the deliverable; upload it to LinkedIn as a document post, or open it in PowerPoint to adjust the text), plus the alt text. Never present the preview PNG as the deliverable. Publishing to LinkedIn is done outside this plugin. Suggest copying the published post into `brand-guidelines/past-posts/` so future posts learn from it.
 
 ## Rules
 - Facts about Accedere come only from the plugin's `teamred-company-profile` skill. Never state client names or numbers that aren't in it. If history is mentioned, use "founded in 2015, with services dating back to 1983" exactly as the profile says.

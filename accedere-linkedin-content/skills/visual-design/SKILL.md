@@ -5,7 +5,9 @@ description: How to make Accedere TeamRed LinkedIn visuals. Covers the layout li
 
 # Accedere TeamRed: visual design
 
-Visuals are built as HTML from the layout library and rendered to PNG/PDF with `scripts/render.cjs`. This gives exact Quicksand type, the real Accedere logo, pixel-perfect alignment and text that never gets mangled, which AI image generators cannot guarantee.
+Visuals are built as HTML from the layout library and rendered with `scripts/render.cjs`. This gives exact Quicksand type, the real Accedere logo, pixel-perfect alignment and text that never gets mangled, which AI image generators cannot guarantee.
+
+**Every post's visual is delivered as a PowerPoint file (`.pptx`), never as a JPG or PNG.** Each image (or carousel slide) is one slide at the canvas size. The design is the slide background, and every line of text is an editable Quicksand text box in the same place. The post text goes in the speaker notes. LinkedIn accepts `.pptx` uploads as document posts, and a designer can open the file to adjust the wording.
 
 Plugin folders (find the plugin root with `echo $CLAUDE_PLUGIN_ROOT`, or `find ~/.claude/plugins -path '*accedere-linkedin-content*/scripts/render.cjs' | head -1`):
 - `assets/layouts/*.html`: the layouts. Each file starts with a comment saying what it is for and its rules.
@@ -15,11 +17,11 @@ Plugin folders (find the plugin root with `echo $CLAUDE_PLUGIN_ROOT`, or `find ~
 
 ## The layout library
 
-LinkedIn research (Socialinsider and Dataslayer 2025–26 benchmarks) shows document carousels get the highest engagement for B2B pages (around 6.6–7%), then single images (around 5.3%). Portrait 4:5 (1080×1350) takes the most feed space on mobile. So prefer the carousel and the portrait formats, and mix in the others for variety.
+LinkedIn research (Socialinsider and Dataslayer 2025–26 benchmarks) shows document posts (carousels) get the highest engagement for B2B pages (around 6.6–7%), then single images (around 5.3%). Portrait 4:5 (1080×1350) takes the most feed space on mobile. So prefer the carousel and the portrait formats, and mix in the others for variety.
 
 | Layout file | Format | Use it for | Avoid when |
 |---|---|---|---|
-| `carousel.html` | PDF, 1080×1350 slides | Explainers: "5 places attackers test first", how an attack works step by step, a framework | The point fits in one sentence |
+| `carousel.html` | Multi-slide deck, 1080×1350 slides | Explainers: "5 places attackers test first", how an attack works step by step, a framework | The point fits in one sentence |
 | `spotlight-portrait.html` | 1080×1350 | Introducing one TeamRed service, with one realistic scenario as the hero | News posts |
 | `scenario-landscape.html` | 1200×675 | A news or CVE breakdown: one attack path drawn from source to impact | The research brief can't describe the path accurately |
 | `checklist-portrait.html` | 1080×1350 | Save-worthy practical advice: "before you go live", "6 things to check" | Fewer than 4 solid items |
@@ -54,13 +56,15 @@ Readers are security practitioners. An unrealistic scene hurts credibility more 
 ## How to build one
 1. Copy the chosen layout to `drafts/<draft-name>.visual.html` (the same base name as the draft `.md`).
 2. Replace the content. Keep the structure, classes and spacing. Remove the layout's sample text completely.
-3. Render it: `node <plugin>/scripts/render.cjs drafts/<name>.visual.html drafts/<name>`.
-   - Exit code 0 means the checks passed; 1 means problems (listed in the JSON); 2 means a setup error (for example Playwright is missing: `npm install -g playwright && npx playwright install chromium`).
+3. Write the approved post text (and the alt text on a last line) to `drafts/<name>.notes.txt`, then render: `node <plugin>/scripts/render.cjs drafts/<name>.visual.html drafts/<name> --notes drafts/<name>.notes.txt`.
+   - Exit code 0 means the checks passed; 1 means problems (listed in the JSON); 2 means a setup error (for example Playwright or pptxgenjs is missing: `npm install -g playwright pptxgenjs && npx playwright install chromium`).
    - The checks catch: a font other than Quicksand, leftover placeholders, text outside the safe area, text spilling out of or clipped by its box, overlapping or covered text, and images that failed to load.
 4. **Look at the preview** (`<name>.preview.png`, or the contact sheet for a carousel) with the Read tool. Check by eye: alignment, equal gaps, nothing cramped, no large empty areas, red used only as the rules say, every claim matches the post.
 5. Fix and render again until the checks pass and it looks right. Usually 1–3 rounds.
 
-Outputs: `<name>.png` (2× resolution, for upload), `<name>.preview.png` and, for carousels, `<name>.pdf` (upload this to LinkedIn as a document) plus `<name>-NN.png` per slide.
+Outputs: **`<name>.pptx`** (the deliverable) and `<name>.preview.png` (for checking only; never hand it over as the result). `--png` also writes PNG/PDF exports, only if the user asks for them.
+
+Fonts: the `.pptx` uses Quicksand, Quicksand Medium and Quicksand Bold. Anyone opening it needs the free fonts in `assets/fonts/ttf/` installed, or the text falls back to another font. Weight 600 has no official static file, so it appears as Medium in PowerPoint.
 
 Escape hatches, used sparingly: `data-bleed` on an element that intentionally touches the edge; `data-allow-overlap` on decorative text that sits on purpose over another element.
 

@@ -11,7 +11,7 @@
       "name": "accedere-linkedin-content",
       "source": "./accedere-linkedin-content",
       "description": "Topic selection, research and LinkedIn post writing for Accedere TeamRed, with human approval at each step.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }
