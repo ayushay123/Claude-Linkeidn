@@ -41,3 +41,4 @@ When asked for options, give at most **two hook variants** for the same body, no
 - [ ] 3–5 hashtags.
 - [ ] The voice matches the brand-guidelines skill: no hype words, no fear-mongering.
 - [ ] The word count is within range.
+- [ ] The image brief passes brand-guidelines "Technical realism": one coherent scenario, every element consistent, no invented severity ratings or results, labelled Illustrative.

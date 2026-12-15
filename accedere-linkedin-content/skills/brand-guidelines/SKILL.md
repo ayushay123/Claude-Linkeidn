@@ -78,6 +78,18 @@ For Diwali, Eid, Thanksgiving, New Year, Independence Days (India / US / UAE) an
 - A warm, tasteful illustration (diyas, lanterns, paper-craft) recoloured toward black, red and warm gold.
 - No sales message in greetings.
 
+## Technical realism in illustrations (mandatory)
+Illustrated attack scenarios (screens, findings, logs, diagrams) must hold up when a security professional looks closely. Readers are practitioners, and an unrealistic scene damages credibility more than having no scene at all.
+- **One scenario per image.** Show a single vulnerability or attack path from start to finish. Never combine unrelated findings into one screen or one moment.
+- **Every element tells the same story.** The URL, page content, user identity, highlighted fields and explanation must describe the same event. For example, an IDOR on `/invoices/1042` shows an invoice page, never a login form.
+- **Mechanically correct.** Show the vulnerability the way it actually works (IDOR means changing an object ID returns another user's data; SQL injection means a payload in an input that reaches a query). If unsure, use the definition from OWASP or MITRE, and keep it simple rather than wrong.
+- **No invented ratings or results.** No severity labels (Critical/High), CVSS scores, counts or outcomes unless they come from the research brief. Label demo scenes "Illustrative" and use neutral names (Customer A/B, yourcompany.com).
+- **Consistent with the post.** The vulnerability shown must be one the post and TeamRed's service page actually cover.
+
+## Colour use
+- Red marks risk (the vulnerable element, the finding, the attack path) and the single primary CTA button. Red also appears in the eyebrow label and the second line of the headline.
+- Numbers and statistics are always white, including units and suffixes ("100+", "3–5 days").
+
 ## Image prompt recipe
 Write every image brief in this order:
 1. **Format and size:** "LinkedIn feature banner, 1200×675".
