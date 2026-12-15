@@ -25,7 +25,7 @@ A Claude Code plugin that turns Accedere TeamRed's daily LinkedIn routine into o
 /weekly-posts focus on API and cloud
 ```
 
-Plans and produces one week: **two posts and one meme**, each on a different TeamRed service, rotating services across weeks. It asks for approval of the plan, the three texts and the three visuals, then saves each draft with its `.pptx` and writes `drafts/week-<YYYY-Www>.md` with a suggested posting day for each.
+Plans and produces one week: **two posts and one meme**, each on a different TeamRed service, rotating services across weeks. Every post and meme is checked against all earlier drafts, so topics, opening lines, meme templates and jokes never repeat; when the mapped meme templates run out, new ones are taken from Imgflip's top 100 and added. It asks for approval of the plan, the three texts and the three visuals, then saves each draft with its `.pptx` and writes `drafts/week-<YYYY-Www>.md` with a suggested posting day for each.
 
 1. **Topic selector** proposes 3 current, sourced topics, each tied to a TeamRed service. You pick one, ask for changes, or say "more".
 2. **Content preparator** researches it and checks every fact against sources. Anything it can't verify is excluded from the post.
@@ -49,6 +49,7 @@ Publishing to LinkedIn happens outside the plugin: paste the post and upload the
 | `assets/layouts/` | 10 HTML layouts: carousel, service spotlight, scenario breakdown, checklist, stat, myth vs reality, point of view, event, greeting, and a meme layout (a real meme template in a white box on the brand background) |
 | `assets/memes/templates.json`, `scripts/meme.cjs` | Curated meme templates (Drake, Domino Effect, Expanding Brain…) with their text slots; the script downloads a template from Imgflip when a meme is made |
 | `assets/` | Design system CSS, Quicksand fonts (OFL), Lucide icons (ISC), Accedere logo |
+| `scripts/history.cjs` | Keeps every post and meme different: lists everything used so far and blocks repeated topics, opening lines, meme templates and jokes |
 | `scripts/render.cjs` | Renders a layout to an editable `.pptx` and runs alignment, font and overlap checks |
 | `skills/teamred-company-profile` | Services, URLs, approved proof points, CTAs: the only source for claims about Accedere |
 | `skills/brand-guidelines` | Voice, the black/red TeamRed look, realism and colour rules |

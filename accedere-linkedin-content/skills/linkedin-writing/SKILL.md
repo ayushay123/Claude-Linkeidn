@@ -36,6 +36,9 @@ When asked for options, give at most **two hook variants** for the same body, no
 ## Weekly mix
 Every week TeamRed publishes **two posts and one meme**, each on a different service, all with a PowerPoint visual. Suggested days: post 1 early in the week (timely), post 2 mid-week (service education), the meme on Friday. Run it with `/weekly-posts`.
 
+## Variety (mandatory)
+Every post and every meme must be different from all earlier ones: a new topic or a clearly new angle, a new opening line, and for memes a template and a joke never used before. The plugin's `scripts/history.cjs check` enforces this against all drafts, and `scripts/meme.cjs unused` lists the templates still available. Within a week, the three pieces use three different services and three different layouts.
+
 ## Meme posts
 **What makes a meme work** (follow this before anything else):
 - **The template carries the joke.** Pick the template whose usual meaning *is* the joke (Drake = "no to this, yes to that", Distracted Boyfriend = "tempted by the new thing, neglecting the important one", Domino Effect = "tiny cause, huge effect", Expanding Brain = "ironically 'smarter' steps"). If you need to explain the template, it's the wrong one.

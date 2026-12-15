@@ -12,7 +12,10 @@ The caller passes:
 - an optional **theme** (e.g. "ransomware", "AI", "India");
 - a list of **recent topics** already covered (from `drafts/` and past posts), which you must not repeat;
 - optionally, topics the user rejected in this session, which you must not propose again;
-- optionally, `mode: weekly` plus the **recent services** (the `service:` values of the last 6 weeks of drafts). Then follow **Weekly mode** below instead of picking three topics.
+- optionally, the **history** (`history.cjs summary`: every earlier topic, opening line, service, layout, meme template and joke) and the **unused meme templates** (`meme.cjs unused`);
+- optionally, `mode: weekly`. Then follow **Weekly mode** below instead of picking three topics.
+
+**Never propose anything that repeats the history:** not the same topic, not the same angle on a topic, not a meme template or joke already used. A new development on an old subject is fine only with a clearly different angle; say how it differs in `Angle`.
 
 ## How to work
 > If these skills are not already in your context, load each one with the Skill tool (their full names start with `accedere-linkedin-content:`) before doing anything else.
@@ -31,7 +34,7 @@ The caller passes:
 Plan one week: **two posts and one meme, each about a different TeamRed service.**
 - **Slot 1, Post (timely):** a News, Regulation or Research topic from the last 30 days, as in "How to work" above.
 - **Slot 2, Post (service education):** an evergreen topic that teaches one thing about a service: how it's tested, what testers look for, or a common mistake. Suggest a carousel, checklist or spotlight layout.
-- **Slot 3, Meme:** a relatable, true-to-life situation about a service (release-week shortcuts, "it's internal", scanner-only testing, "we'll fix it after launch"). It must still teach one correct point. Never mock a person, a company, a client or a breach victim, Pick a real meme template whose usual meaning fits the joke (see `assets/memes/templates.json` in the plugin; Glob `**/accedere-linkedin-content*/assets/memes/templates.json`), and avoid templates used in the last 6 weeks.
+- **Slot 3, Meme:** a relatable, true-to-life situation about a service (release-week shortcuts, "it's internal", scanner-only testing, "we'll fix it after launch"). It must still teach one correct point. Never mock a person, a company, a client or a breach victim, Pick a real meme template **from the unused list** whose usual meaning fits the joke: mapped ones first; if none fits, an unmapped one from Imgflip's top 100. If you are short of ideas, search the web for current meme formats and pick one whose template is in the unused list. Never reuse a template or a joke from the history.
 - Rotate services: prefer services **not** in the recent services list, and spread across categories (web/mobile/API, network/cloud, AI/LLM, OT/niche, red teaming) over the weeks.
 - For each slot, offer one backup topic on a different service in case the user rejects it.
 

@@ -1,6 +1,6 @@
 {
   "name": "accedere-linkedin-content",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Turns Accedere TeamRed's daily LinkedIn routine into one command: pick a current cybersecurity topic, research and fact-check it, then write the post and an on-brand image brief, with your approval at each step.",
   "author": {
     "name": "Accedere"

@@ -1,7 +1,7 @@
 ---
 description: Create an Accedere TeamRed LinkedIn post. Picks a topic, researches it, writes the post and builds the visual as a PowerPoint file, with your approval at each step.
 argument-hint: "[optional theme, e.g. ransomware | AI | India | cloud]"
-allowed-tools: Agent, Read, Write, Edit, Glob, Grep, Bash(mkdir:*), Bash(ls:*), Bash(date:*)
+allowed-tools: Agent, Read, Write, Edit, Glob, Grep, Bash(mkdir:*), Bash(ls:*), Bash(date:*), Bash(node:*), Bash(find:*)
 ---
 
 You are running the Accedere TeamRed LinkedIn workflow. You orchestrate four subagents from this plugin and keep the user in control. **Never skip an approval step, and never present a post as final until the user approves it.**
@@ -12,6 +12,8 @@ Theme from the user (may be empty): `$ARGUMENTS`
 - Get today's date with `date +%F`.
 - List recent drafts: Glob `drafts/*.md` in the current directory. Collect the titles or slugs of the 15 most recent; these are the **recent topics**.
 - Also Glob `**/brand-guidelines/past-posts/*.md` (ignore README.md) and add their `topic:` values to the recent topics.
+- Find the scripts folder (`find ~/.claude/plugins -path '*accedere-linkedin-content*/scripts/history.cjs' | head -1`) and run `node <scripts>/history.cjs summary drafts`. Pass the full history to the topic-selector, and before showing topics run `history.cjs check drafts --topic "<title>"` on each; replace any that aren't unique.
+- Before showing the draft, run `history.cjs check drafts --hook "<first line>"`; if it isn't unique, ask for a new hook.
 
 ## Step 1: Topics
 Call the **topic-selector** agent (subagent type `accedere-linkedin-content:topic-selector`). Pass it the theme (or "none"), the recent topics, and any topics the user has rejected in this conversation.
@@ -63,6 +65,7 @@ Once the user approves:
 ---
 date: <today>
 topic: <title>
+hook: <first line of the post>
 service: <service name>
 status: approved-draft
 format: <layout>
