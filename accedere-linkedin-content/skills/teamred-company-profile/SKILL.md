@@ -11,6 +11,7 @@ This is the single source of truth about Accedere TeamRed for LinkedIn content. 
 - **Name to use in posts:** Accedere (company); TeamRed is its technical/offensive security team. The site title is "Accedere Security Solutions" (legal entity Accedere Inc.).
 - **Tagline (verbatim):** "Secure Your IT Infrastructure from Modern Threats"
 - **Positioning (verbatim):** "Our expert-driven approach identifies security gaps before attackers do, helping organizations across all industries strengthen their IT infrastructure and ensure compliance with regulatory standards."
+- **History (confirmed by Accedere):** Accedere was **founded in 2015**; its services date back to **1983**. Suitable wording: "Founded in 2015, with services dating back to 1983" or "delivering services since 1983". Never say "founded in 1983" or "in business since 1983", and never compute "40+ years" from 1983 unless it is clearly about the services.
 - **Offices:** Mumbai, India (headquarters); Denver, Colorado, USA; Dubai, UAE (DIFC, Dubai AI Campus). Audiences are therefore India, the US and the Gulf.
 - **Core values:** Security First, Client Confidentiality, Innovative Approach, Ethical Practices.
 
@@ -24,7 +25,7 @@ This is the single source of truth about Accedere TeamRed for LinkedIn content. 
 - AI/LLM testing follows OWASP Top 10 for LLMs, MITRE ATLAS and NIST AI RMF; a typical AI/LLM engagement runs 5–10 days and is done in isolated or staging environments.
 
 ## Do not use
-- **Founding year.** The site gives both 1983 and 2015. Never state either until the brand-guidelines skill records a confirmed year.
+- **"Founded in 1983".** The site's llms.txt and structured data say this, but it is wrong: the company was founded in 2015, and 1983 is when its services began (see History above).
 - **"40+ services."** The site lists 39. Say "nearly 40 specialised services" if a count is needed.
 - Client names, logos, testimonials, case-study results, prices or guarantees: none are published.
 - Anything about Controllo GRC (a different Accedere product): out of scope for this plugin.

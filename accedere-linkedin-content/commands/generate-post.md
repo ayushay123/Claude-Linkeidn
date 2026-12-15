@@ -86,6 +86,6 @@ format: <layout>
 Tell the user the saved path in one line. Remind them that publishing to LinkedIn and making the image are done outside this plugin. They can copy the published post into `brand-guidelines/past-posts/` so future posts learn from it.
 
 ## Rules
-- Facts about Accedere come only from the plugin's `teamred-company-profile` skill. Never state a founding year, client names or numbers that aren't in it.
+- Facts about Accedere come only from the plugin's `teamred-company-profile` skill. Never state client names or numbers that aren't in it. If history is mentioned, use "founded in 2015, with services dating back to 1983" exactly as the profile says.
 - If web search is unavailable, the agents fall back to evergreen topics. Tell the user that this happened.
 - Keep your own messages short; the content is the point.

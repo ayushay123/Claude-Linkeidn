@@ -36,7 +36,7 @@ When asked for options, give at most **two hook variants** for the same body, no
 ## Pre-publish checklist (run before showing a draft)
 - [ ] The hook works on its own before the fold.
 - [ ] Every fact and statistic has a source in the Sources list; nothing marked `UNVERIFIED` is in the post.
-- [ ] Accedere claims come only from the company profile; no founding year; no client names.
+- [ ] Accedere claims come only from the company profile; history stated as in the profile (founded 2015, services since 1983); no client names.
 - [ ] Exactly one CTA and one link, and the link matches the service.
 - [ ] 3–5 hashtags.
 - [ ] The voice matches the brand-guidelines skill: no hype words, no fear-mongering.

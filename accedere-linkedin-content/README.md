@@ -39,7 +39,7 @@ Publishing to LinkedIn and producing the image happen outside the plugin. Paste 
 | `skills/linkedin-writing` | Post anatomy, hashtags, pre-publish checklist |
 
 ## Make it yours
-- Fill in the **TODO** section of `skills/brand-guidelines/SKILL.md` (voice rules, topics to avoid, the confirmed founding year).
+- Fill in the **TODO** section of `skills/brand-guidelines/SKILL.md` (voice rules, topics to avoid).
 - Add 5–10 past posts to `skills/brand-guidelines/past-posts/` (format in its README).
 - When TeamRed's services or numbers change, update `skills/teamred-company-profile/SKILL.md`.
 

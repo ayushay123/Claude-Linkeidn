@@ -18,7 +18,7 @@ Turn Accedere's daily LinkedIn routine for **TeamRed** (https://teamred.accedere
 ## Anti-goals (failure even if it "works")
 - Invented statistics, client names, testimonials or certifications.
 - Hype or fear-mongering tone, or generic "cyber tips" with no link to a TeamRed service.
-- Using the founding year (site says both 1983 and 2015) until the user confirms it.
+- Misstating history: Accedere was founded in 2015; its services date back to 1983 (confirmed by the user, 2026-12-15).
 
 ## Approaches considered
 1. **One plugin, three subagents, orchestrated by a slash command (chosen).** The command runs in the main conversation, so it can stop for approvals; agents keep research and writing context separate.
@@ -64,4 +64,4 @@ Professional, confident, risk-focused; "before attackers do", "expert-driven". S
 Prompt wording inside agents and skills, the hashtag set, and draft file formatting.
 
 ## Open (user to supply later, plugin works without)
-Brand guideline text and past posts (template sections marked `TODO`); the confirmed founding year.
+Brand guideline text and past posts (template sections marked `TODO`).

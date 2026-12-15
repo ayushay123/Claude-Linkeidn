@@ -24,7 +24,6 @@ Before writing, also read any past posts in `past-posts/` (next to this file). M
 - How we describe TeamRed in one sentence:
 - Topics we avoid (competitors, politics, named breach victims?):
 - Rules on naming vendors, CVEs and threat actors:
-- Confirmed founding year (site shows both 1983 and 2015; until filled in, never state one):
 - Approval or legal review needed for:
 
 ## Visual system: TeamRed look
