@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Myth vs reality (square 1080x1080)
+     Use for: correcting a common misconception. Myth panel is grey and quiet, reality panel carries the red.
+     Rules: the "reality" must be defensible from the research brief or well-established practice. No straw men. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.header{position:absolute;left:64px;top:64px;width:952px}
+.title{position:absolute;left:64px;top:164px;width:952px;display:flex;flex-direction:column;gap:20px}
+.pair{position:absolute;left:64px;top:332px;width:952px;display:flex;flex-direction:column;gap:24px}
+.mr{padding:36px 36px;display:grid;grid-template-columns:48px 1fr;gap:24px;align-items:start}
+.mr .ico{width:48px;height:48px;border-radius:12px}
+.mr .ico i{width:22px;height:22px}
+.mr .label{margin-bottom:12px}
+.mr .txt{font-weight:700;font-size:31px;line-height:40px}
+.myth .txt{color:#9a9a9a}
+.mr .body{margin-top:14px;font-size:19px;line-height:28px}
+.real .label{color:#ff4d4d}
+.footer{position:absolute;left:64px;bottom:64px;width:952px}
+</style></head>
+<body class="square">
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<div class="title">
+  <div class="eyebrow">Myth vs reality</div>
+  <div class="h2">Is a clean scan report enough?</div>
+</div>
+
+<div class="pair">
+  <div class="card mr myth"><div class="ico"><i>{{icon:x}}</i></div><div>
+    <div class="label">Myth</div>
+    <div class="txt">"Our scanner found nothing, so the app is secure."</div></div></div>
+  <div class="card risk mr real"><div class="ico red"><i>{{icon:check}}</i></div><div>
+    <div class="label">Reality</div>
+    <div class="txt">Scanners find known patterns. Access control and business logic flaws need a human tester.</div>
+    <p class="body">A scanner cannot tell that Customer A should never see Customer B's invoice.</p></div></div>
+</div>
+
+<div class="footer">
+  <div class="contact"><i>{{icon:mail}}</i>Accedere.presales1@accedere.io</div>
+  <div class="btn">Get Security Audit<i>{{icon:arrow-right}}</i></div>
+</div>
+</body></html>

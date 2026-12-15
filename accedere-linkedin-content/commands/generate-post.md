@@ -1,10 +1,10 @@
 ---
-description: Create an Accedere TeamRed LinkedIn post. Picks a topic, researches it and writes the post plus an image brief, with your approval at each step.
+description: Create an Accedere TeamRed LinkedIn post. Picks a topic, researches it, writes the post and builds the image or carousel, with your approval at each step.
 argument-hint: "[optional theme, e.g. ransomware | AI | India | cloud]"
-allowed-tools: Agent, Read, Write, Glob, Grep, Bash(mkdir:*), Bash(ls:*), Bash(date:*)
+allowed-tools: Agent, Read, Write, Edit, Glob, Grep, Bash(mkdir:*), Bash(ls:*), Bash(date:*)
 ---
 
-You are running the Accedere TeamRed LinkedIn workflow. You orchestrate three subagents from this plugin and keep the user in control. **Never skip an approval step, and never present a post as final until the user approves it.**
+You are running the Accedere TeamRed LinkedIn workflow. You orchestrate four subagents from this plugin and keep the user in control. **Never skip an approval step, and never present a post as final until the user approves it.**
 
 Theme from the user (may be empty): `$ARGUMENTS`
 
@@ -83,7 +83,19 @@ format: <layout>
 <sources list>
 ```
 
-Tell the user the saved path in one line. Remind them that publishing to LinkedIn and making the image are done outside this plugin. They can copy the published post into `brand-guidelines/past-posts/` so future posts learn from it.
+Tell the user the saved path in one line, then go to Step 5. They can copy the published post into `brand-guidelines/past-posts/` so future posts learn from it.
+
+## Step 5: Visual
+Call the **visual-designer** agent (`accedere-linkedin-content:visual-designer`) with the approved post, the image brief, the sources and the draft base name (the saved path without `.md`). If the user said earlier that they don't want an image, skip this step.
+
+- If it reports a setup error (Playwright missing), tell the user the one install command it gives and stop here; the text draft is already saved.
+- Otherwise show the preview image (Read the `.preview.png`, or the contact sheet for a carousel), the layout used and the file paths. Then ask:
+
+> Approve this visual, or tell me what to change?
+
+**Stop and wait.** For changes, call visual-designer again with the feedback and the same base name. Repeat until approved. Then update the draft's `format:` field to the layout actually used.
+
+Finish with one line: what to upload (the `.png`, or the `.pdf` for a carousel), plus the alt text. Publishing to LinkedIn is done outside this plugin. Suggest copying the published post into `brand-guidelines/past-posts/` so future posts learn from it.
 
 ## Rules
 - Facts about Accedere come only from the plugin's `teamred-company-profile` skill. Never state client names or numbers that aren't in it. If history is mentioned, use "founded in 2015, with services dating back to 1983" exactly as the profile says.

@@ -1,0 +1,135 @@
+/* Accedere TeamRed LinkedIn design system.
+   Rules: Quicksand only. 64px safe margin. Flat: no glows, gradients-as-decoration, 3D tilt or grain.
+   Red = risk + the one primary CTA + eyebrow + headline accent line. Numbers/stats are white.
+   {{assets}} is replaced by the renderer with this folder's file URL. */
+@font-face{font-family:Q;src:url({{assets}}/fonts/quicksand-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Q;src:url({{assets}}/fonts/quicksand-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Q;src:url({{assets}}/fonts/quicksand-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Q;src:url({{assets}}/fonts/quicksand-latin-700-normal.woff2);font-weight:700}
+
+:root{
+  --m:64px; --red:#ff0000; --red-deep:#2a0000; --red-line:#5c0000; --red-wash:#140000;
+  --ink:#ffffff; --body:#b3b3b3; --mute:#7a7a7a;
+  --bg:#000000; --hero:#0e0e0e; --panel:#0b0b0b; --card:#141414; --card2:#1c1c1c; --line:#2a2a2a;
+  --ok:#8fd19e;
+}
+html,*{margin:0;padding:0;box-sizing:border-box;font-family:Q,sans-serif}
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;position:relative}
+body.portrait{width:1080px;height:1350px}
+body.square{width:1080px;height:1080px}
+body.landscape{width:1200px;height:675px}
+/* Carousel: body.carousel holds .slide elements, each 1080x1350, stacked. */
+body.carousel{width:1080px;overflow:visible}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg)}
+svg.ic{width:100%;height:100%;display:block;stroke-width:1.75}
+.abs{position:absolute}
+/* safe area: everything with text sits inside this box */
+.safe{position:absolute;left:var(--m);top:var(--m);right:var(--m);bottom:var(--m)}
+.col{display:flex;flex-direction:column}
+.between{justify-content:space-between}
+.row-x{display:flex;align-items:center}
+
+/* ---------- brand ---------- */
+.logo{display:flex;align-items:center;gap:12px;height:36px}
+.logo img{width:34px;height:34px;object-fit:contain}
+.logo span{font-weight:600;font-size:26px;line-height:1}
+.site{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--body)}
+.site i{width:16px;height:16px;display:block;color:var(--red)}
+.header{display:flex;align-items:center;justify-content:space-between;height:36px}
+
+/* ---------- type ---------- */
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:2.4px;text-transform:uppercase;color:var(--red);line-height:1}
+.h-xl{font-weight:700;font-size:76px;line-height:82px;letter-spacing:-1.4px;margin-left:-4px}
+.h1{font-weight:700;font-size:60px;line-height:66px;letter-spacing:-1px;margin-left:-3px}
+.h2{font-weight:700;font-size:44px;line-height:52px;letter-spacing:-.6px;margin-left:-2px}
+.h3{font-weight:700;font-size:28px;line-height:36px;letter-spacing:-.2px}
+.accent{color:var(--red)}
+.sub{font-weight:500;font-size:20px;line-height:30px;color:var(--body)}
+.sub b,.body b{color:var(--ink);font-weight:700}
+.body{font-weight:500;font-size:17px;line-height:26px;color:var(--body)}
+.small{font-weight:500;font-size:13px;line-height:18px;color:var(--mute)}
+.label{font-weight:600;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);line-height:1}
+.source{font-weight:500;font-size:13px;line-height:18px;color:var(--mute)}
+
+/* ---------- surfaces ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.card.risk{border:1.5px solid var(--red);background:var(--red-wash)}
+.shadow{box-shadow:0 24px 48px rgba(0,0,0,.6)}
+.rule{height:1px;background:var(--line)}
+.ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:#e0e0e0}
+.ico i{width:19px;height:19px;display:block}
+.ico.red{background:var(--red-deep);border-color:var(--red-line);color:#fff}
+.ico.sm{width:32px;height:32px;border-radius:9px}.ico.sm i{width:16px;height:16px}
+
+/* ---------- small parts ---------- */
+.chip{display:inline-flex;align-items:center;font-weight:600;font-size:13px;line-height:1;color:#d6d6d6;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.tag{display:inline-flex;align-items:center;font-weight:700;font-size:11px;letter-spacing:.6px;line-height:1;padding:6px 9px;border-radius:6px;text-transform:uppercase}
+.tag.red{background:var(--red);color:#fff}
+.tag.dark{background:var(--red-deep);color:#ff4d4d;border:1px solid var(--red-line)}
+.tag.grey{background:var(--card2);color:#cfcfcf;border:1px solid var(--line)}
+.tag.ok{background:#0f1f14;color:var(--ok);border:1px solid #23472d}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:10px;background:var(--red);font-weight:700;font-size:15px;color:#fff}
+.btn i{width:17px;height:17px;display:block}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.num{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
+.num.grey{background:var(--card2);border:1px solid var(--line)}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;border:2px solid #000;box-shadow:0 0 0 1px var(--red);z-index:5}
+
+/* ---------- feature cells (icon + title + sub) ---------- */
+.cells{display:grid;gap:16px}
+.cells.c2{grid-template-columns:repeat(2,1fr)}
+.cells.c3{grid-template-columns:repeat(3,1fr)}
+.cell{height:72px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:14px;padding:0 16px}
+.cell .t{font-weight:700;font-size:16px;line-height:20px;white-space:nowrap}
+.cell .s{font-weight:500;font-size:12.5px;line-height:16px;color:var(--mute);white-space:nowrap}
+
+/* ---------- stats strip (numbers stay white) ---------- */
+.stats{display:grid;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats.s3{grid-template-columns:repeat(3,1fr)}
+.stats.s2{grid-template-columns:repeat(2,1fr)}
+.stat{padding:20px 0 21px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .v{font-weight:700;font-size:30px;line-height:36px;color:var(--ink)}
+.stat .l{font-weight:600;font-size:14px;line-height:20px;color:var(--mute);margin-top:2px}
+
+/* ---------- step list (numbered explanation) ---------- */
+.steps .st{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps .tt{font-weight:700;font-size:14px;line-height:18px}
+.steps .ss{font-weight:500;font-size:12px;line-height:16px;color:var(--mute)}
+.result{padding:14px 0 6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;color:var(--mute)}
+
+/* ---------- status rows ---------- */
+.srow{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:13px;color:#cfcfcf}
+.srow b{font-weight:700;color:var(--ok)}
+.srow.bad{border-color:var(--red-line);background:#1a0000;color:#fff}
+.srow.bad b{color:#ff4d4d}
+
+/* ---------- browser mockup ---------- */
+.browser{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.chrome{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line);background:#111}
+.chrome b{width:10px;height:10px;border-radius:50%;background:#333;flex:none}
+.addr{margin-left:12px;flex:1;height:26px;border-radius:7px;background:#000;border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 10px;font-weight:600;font-size:13px;color:#cfcfcf;white-space:nowrap}
+.addr i{width:13px;height:13px;display:block;color:var(--mute)}
+.addr em{font-style:normal;color:#fff;background:var(--red-deep);border:1px solid var(--red-line);border-radius:4px;padding:0 4px}
+.skel{height:10px;border-radius:5px;background:#262626}
+
+/* ---------- checklist ---------- */
+.check{display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.check:last-child{border-bottom:1px solid var(--line)}
+.box{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff}
+.box i{width:18px;height:18px;display:block}
+.box.on{background:var(--red);border-color:var(--red)}
+.check .t{font-weight:700;font-size:21px;line-height:28px}
+.check .s{font-weight:500;font-size:15px;line-height:22px;color:var(--mute);margin-top:2px}
+
+/* ---------- footer bar ---------- */
+.footer{height:72px;border-radius:14px;background:#111;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 24px}
+.contact{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;color:#e6e6e6}
+.contact i{width:18px;height:18px;display:block;color:var(--red)}
+
+/* ---------- carousel furniture ---------- */
+.pager{font-weight:700;font-size:14px;color:var(--mute);letter-spacing:.4px}
+.swipe{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ink)}
+.swipe i{width:18px;height:18px;display:block;color:var(--red)}
+.bignum{font-weight:700;font-size:120px;line-height:1;letter-spacing:-3px;color:var(--ink);margin-left:-6px}

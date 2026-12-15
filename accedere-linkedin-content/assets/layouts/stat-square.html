@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Stat card (square 1080x1080)
+     Use for: one proof point or one verified, sourced statistic. One big number, one line of meaning.
+     Rules: the number is WHITE. Only approved TeamRed proof points (teamred-company-profile) or a
+            statistic from the research brief with its source in the .source line. Never round up or invent. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.header{position:absolute;left:64px;top:64px;width:952px}
+.main{position:absolute;left:64px;top:164px;width:952px;height:732px;display:flex;flex-direction:column;justify-content:space-between}
+.hero{display:flex;flex-direction:column;gap:20px}
+.giant{font-weight:700;font-size:240px;line-height:240px;letter-spacing:-9px;margin-left:-6px;color:var(--ink)}
+.line{width:96px;height:4px;background:var(--red);border-radius:2px}
+.footer{position:absolute;left:64px;bottom:64px;width:952px}
+</style></head>
+<body class="square">
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<div class="main">
+  <div class="hero">
+    <div class="eyebrow" style="margin-bottom:8px">Secure Code Review</div>
+    <div class="giant" data-bleed data-allow-overlap>300+</div>
+    <div class="line"></div>
+    <div class="h2">Secure code reviews delivered,<br>finding flaws before they ship.</div>
+    <p class="sub">Line-by-line review for the issues scanners miss: <b>broken authorisation, injection sinks and hard-coded secrets.</b></p>
+  </div>
+  <div class="stats s3">
+    <div class="stat"><div class="v">100+</div><div class="l">Web apps tested</div></div>
+    <div class="stat"><div class="v">50+</div><div class="l">Mobile apps tested</div></div>
+    <div class="stat"><div class="v">200+</div><div class="l">APIs secured</div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="contact"><i>{{icon:mail}}</i>Accedere.presales1@accedere.io</div>
+  <div class="btn">Get Security Audit<i>{{icon:arrow-right}}</i></div>
+</div>
+</body></html>

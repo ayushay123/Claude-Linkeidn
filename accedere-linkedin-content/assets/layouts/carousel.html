@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Document carousel (PDF, 1080x1350 per slide, 5-9 slides)
+     Use for: explainers, "N things", step-by-step methods, checklists with depth. Highest-engagement format.
+     Structure: cover (promise + swipe cue) / one idea per slide (number, title, 1-2 sentences, one concrete
+                example card) / closing CTA slide. Same header (logo + page x/y) and bottom bar on every slide.
+     Upload the PDF to LinkedIn as a document post; the title shown is set in LinkedIn. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.slide .header{position:absolute;left:64px;top:64px;width:952px}
+.slide .bottom{position:absolute;left:64px;bottom:64px;width:952px;height:24px;display:flex;align-items:center;justify-content:space-between}
+/* content area between header (ends 100) and bottom bar (starts 1262): centred vertically */
+.slide .main{position:absolute;left:64px;top:132px;width:952px;height:1098px;display:flex;flex-direction:column;justify-content:center;gap:40px}
+.cover .h-xl{font-size:100px;line-height:106px;letter-spacing:-2.4px}
+.cover .sub{font-size:30px;line-height:42px}
+.cover .list{display:flex;gap:12px;flex-wrap:wrap}
+.cover .chip{font-size:18px;padding:14px 16px;border-radius:10px}
+.item .main{justify-content:space-between;top:196px;height:1002px}
+.item .top{display:flex;flex-direction:column;gap:36px}
+.checks{display:flex;flex-direction:column;gap:18px;padding-top:28px;border-top:1px solid var(--line)}
+.checks .label{font-size:15px}
+.crow{display:flex;gap:12px;flex-wrap:wrap}
+.crow .chip{font-size:20px;padding:14px 18px;border-radius:10px;gap:10px;color:#e6e6e6}
+.crow .chip i{width:20px;height:20px;display:block;color:var(--red)}
+.item .bignum{color:var(--red);font-size:160px}
+.item .h2{font-size:64px;line-height:72px;letter-spacing:-1px}
+.item .body{font-size:30px;line-height:44px}
+.example{padding:36px;display:flex;flex-direction:column;gap:20px;border-radius:18px}
+.example .label{color:#ff4d4d;font-size:15px}
+.example .code{font-weight:700;font-size:34px;line-height:44px}
+.example .code em{font-style:normal;color:#fff;background:var(--red-deep);border:1px solid var(--red-line);border-radius:8px;padding:0 10px}
+.example .why{font-weight:500;font-size:24px;line-height:34px;color:var(--body)}
+.end .h1{font-size:84px;line-height:92px;letter-spacing:-1.6px}
+.end .sub{font-size:30px;line-height:42px}
+.end .stat .v{font-size:44px;line-height:52px}
+.end .stat .l{font-size:18px;line-height:26px}
+.end .footer{height:96px;border-radius:18px;padding:0 20px 0 32px}
+.end .contact{font-size:20px}.end .contact i{width:22px;height:22px}
+.end .btn{height:60px;font-size:20px;padding:0 28px;border-radius:12px}.end .btn i{width:22px;height:22px}
+.slide .bottom .site,.slide .bottom .swipe,.slide .bottom .pager{font-size:18px}
+.slide .header .pager{font-size:18px}
+</style></head>
+<body class="carousel">
+
+<section class="slide cover">
+    <div class="header"><div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div><span class="pager">1 / 7</span></div>
+  <div class="main">
+    <div class="eyebrow">Web application security</div>
+    <div class="h-xl">5 places attackers test first in your <span class="accent">web app</span></div>
+    <p class="sub">And what a real penetration test checks in each one.</p>
+    <div class="list"><span class="chip">Input validation</span><span class="chip">Authentication</span><span class="chip">Sessions</span><span class="chip">Access control</span><span class="chip">Business logic</span></div>
+  </div>
+  <div class="bottom"><span class="site"><i>{{icon:globe}}</i>teamred.accedere.io</span><span class="swipe">Swipe<i>{{icon:arrow-right}}</i></span></div>
+</section>
+
+<section class="slide item">
+  <div class="header"><div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div><span class="pager">2 / 7</span></div>
+  <div class="main">
+    <div class="top">
+      <div class="bignum">01</div>
+      <div class="h2">Input validation: every field is an entry point</div>
+      <p class="body">Search boxes, forms and URL parameters that pass input straight to a database or a page open the door to <b>SQL injection</b> and <b>cross-site scripting (XSS)</b>.</p>
+      <div class="card risk example"><span class="label">Example</span><div class="code">Email field: <em>admin' OR '1'='1' --</em></div><div class="why">If the query isn't parameterised, this can log an attacker in without a password.</div></div>
+    </div>
+    <div class="checks"><span class="label">What a tester checks</span><div class="crow"><span class="chip"><i>{{icon:check}}</i>Parameterised queries</span><span class="chip"><i>{{icon:check}}</i>Output encoding</span><span class="chip"><i>{{icon:check}}</i>CSRF tokens</span></div></div>
+  </div>
+  <div class="bottom"><span class="site"><i>{{icon:globe}}</i>teamred.accedere.io</span><span class="swipe">Swipe<i>{{icon:arrow-right}}</i></span></div>
+</section>
+
+<section class="slide item">
+  <div class="header"><div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div><span class="pager">3 / 7</span></div>
+  <div class="main">
+    <div class="top">
+      <div class="bignum">02</div>
+      <div class="h2">Authentication: the front door</div>
+      <p class="body">Weak password rules, no lockout or rate limiting, and flawed multi-factor flows let attackers <b>guess or bypass</b> their way in.</p>
+      <div class="card risk example"><span class="label">Example</span><div class="code">Login: <em>unlimited attempts</em>, no rate limit</div><div class="why">Automated password guessing can run until it succeeds.</div></div>
+    </div>
+    <div class="checks"><span class="label">What a tester checks</span><div class="crow"><span class="chip"><i>{{icon:check}}</i>Lockout &amp; rate limits</span><span class="chip"><i>{{icon:check}}</i>MFA flow</span><span class="chip"><i>{{icon:check}}</i>Password reset</span></div></div>
+  </div>
+  <div class="bottom"><span class="site"><i>{{icon:globe}}</i>teamred.accedere.io</span><span class="swipe">Swipe<i>{{icon:arrow-right}}</i></span></div>
+</section>
+
+<section class="slide item">
+  <div class="header"><div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div><span class="pager">4 / 7</span></div>
+  <div class="main">
+    <div class="top">
+      <div class="bignum">03</div>
+      <div class="h2">Sessions: they should end when users leave</div>
+      <p class="body">Session tokens that never expire, or still work <b>after logout</b>, let a stolen session keep working for the attacker.</p>
+      <div class="card risk example"><span class="label">Example</span><div class="code">Token still valid <em>after logout</em></div><div class="why">Anyone holding the old token stays signed in as that user.</div></div>
+    </div>
+    <div class="checks"><span class="label">What a tester checks</span><div class="crow"><span class="chip"><i>{{icon:check}}</i>Session expiry</span><span class="chip"><i>{{icon:check}}</i>Logout invalidation</span><span class="chip"><i>{{icon:check}}</i>Cookie flags</span></div></div>
+  </div>
+  <div class="bottom"><span class="site"><i>{{icon:globe}}</i>teamred.accedere.io</span><span class="swipe">Swipe<i>{{icon:arrow-right}}</i></span></div>
+</section>
+
+<section class="slide item">
+  <div class="header"><div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div><span class="pager">5 / 7</span></div>
+  <div class="main">
+    <div class="top">
+      <div class="bignum">04</div>
+      <div class="h2">Access control: users see only their own data</div>
+      <p class="body">If the server doesn't check who owns a record, changing an ID in a request can expose <b>another customer's data</b>. This is called IDOR.</p>
+      <div class="card risk example"><span class="label">Example</span><div class="code">/invoices/1041 → /invoices/<em>1042</em></div><div class="why">Customer A changes one number and sees Customer B's invoice.</div></div>
+    </div>
+    <div class="checks"><span class="label">What a tester checks</span><div class="crow"><span class="chip"><i>{{icon:check}}</i>Ownership checks</span><span class="chip"><i>{{icon:check}}</i>Role boundaries</span><span class="chip"><i>{{icon:check}}</i>Admin functions</span></div></div>
+  </div>
+  <div class="bottom"><span class="site"><i>{{icon:globe}}</i>teamred.accedere.io</span><span class="swipe">Swipe<i>{{icon:arrow-right}}</i></span></div>
+</section>
+
+<section class="slide item">
+  <div class="header"><div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div><span class="pager">6 / 7</span></div>
+  <div class="main">
+    <div class="top">
+      <div class="bignum">05</div>
+      <div class="h2">Business logic: features used in unplanned ways</div>
+      <p class="body">Skipping steps, repeating requests or changing prices and quantities are flaws <b>automated scanners rarely catch</b>. They need a human tester.</p>
+      <div class="card risk example"><span class="label">Example</span><div class="code">Discount code <em>applied twice</em> at checkout</div><div class="why">The rule exists in the interface, but the server never enforces it.</div></div>
+    </div>
+    <div class="checks"><span class="label">What a tester checks</span><div class="crow"><span class="chip"><i>{{icon:check}}</i>Skipped steps</span><span class="chip"><i>{{icon:check}}</i>Price &amp; quantity tampering</span><span class="chip"><i>{{icon:check}}</i>Replayed requests</span></div></div>
+  </div>
+  <div class="bottom"><span class="site"><i>{{icon:globe}}</i>teamred.accedere.io</span><span class="swipe">Swipe<i>{{icon:arrow-right}}</i></span></div>
+</section>
+
+<section class="slide end">
+  <div class="header"><div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div><span class="pager">7 / 7</span></div>
+  <div class="main">
+    <div class="eyebrow">Web Application VAPT</div>
+    <div class="h1">Find the flaws<br><span class="accent">before attackers do.</span></div>
+    <p class="sub">Automated scanning plus <b>thorough manual testing</b>, aligned with the OWASP Top 10.</p>
+    <div class="stats s3">
+      <div class="stat"><div class="v">100+</div><div class="l">Web apps secured</div></div>
+      <div class="stat"><div class="v">300+</div><div class="l">Secure code reviews</div></div>
+      <div class="stat"><div class="v">6 phases</div><div class="l">From scoping to retesting</div></div>
+    </div>
+    <div class="footer"><div class="contact"><i>{{icon:mail}}</i>Accedere.presales1@accedere.io</div><div class="btn">Get Security Audit<i>{{icon:arrow-right}}</i></div></div>
+  </div>
+  <div class="bottom"><span class="site"><i>{{icon:globe}}</i>teamred.accedere.io</span><span class="pager">Save this for your next release</span></div>
+</section>
+</body></html>

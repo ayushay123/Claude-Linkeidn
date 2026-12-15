@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Greeting (square 1080x1080)
+     Use for: festivals, New Year, Independence Day, team milestones. No sales message, no CTA button.
+     Rules: sign off as "Team Accedere". Keep the red to the wave line and one accent word. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.wave{position:absolute;left:0;top:0}
+.header{position:absolute;left:64px;top:64px;width:952px}
+.copy{position:absolute;left:64px;top:300px;width:952px;display:flex;flex-direction:column;gap:28px}
+.copy .h-xl{font-size:96px;line-height:100px;letter-spacing:-2px}
+.sign{position:absolute;left:64px;bottom:64px;width:952px;display:flex;justify-content:space-between;align-items:flex-end}
+.sign .n{font-weight:700;font-size:22px}
+.sign .r{font-weight:500;font-size:15px;color:var(--mute);margin-top:4px}
+</style></head>
+<body class="square">
+<svg class="wave" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <path d="M0 1080 V860 C220 800 420 820 620 860 C800 896 960 880 1080 830 V1080 Z" fill="#0e0e0e"/>
+  <path d="M0 842 C220 782 420 802 620 842 C800 878 960 862 1080 812" fill="none" stroke="#ff0000" stroke-width="2"/>
+</svg>
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<div class="copy">
+  <div class="eyebrow">Season's greetings</div>
+  <div class="h-xl">Happy New Year<br><span class="accent">2027.</span></div>
+  <p class="sub" style="font-size:24px;line-height:36px;max-width:760px">Thank you to our clients, partners and team for a year of building safer software together.</p>
+</div>
+
+<div class="sign">
+  <div><div class="n">Team Accedere</div><div class="r">Mumbai · Denver · Dubai</div></div>
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""></div>
+</div>
+</body></html>

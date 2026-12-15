@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Service spotlight (portrait 1080x1350)
+     Use for: introducing one TeamRed service. Hero = ONE realistic scenario for that service.
+     Structure: header / hero (scenario mockup + explanation card) / wave / eyebrow + headline + sub /
+                6 "what we test" cells / 3 stats / footer bar with CTA.
+     Replace the hero with a scenario for your service; keep the grid and spacing. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.wave{position:absolute;left:0;top:0}
+.header{position:absolute;left:64px;top:64px;width:952px}
+.browser{position:absolute;left:64px;top:132px;width:640px;height:376px}
+.topbar{height:52px;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid var(--line)}
+.brandname{font-weight:700;font-size:15px}
+.sep{width:1px;height:18px;background:var(--line)}
+.who{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--mute)}
+.who i{width:16px;height:16px;display:block}
+.who b{color:#fff;font-weight:700}
+.inv{margin:24px;width:488px;padding:20px}
+.ih{display:flex;justify-content:space-between;align-items:flex-start}
+.billed{margin-top:18px;height:48px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.billed .bl{font-weight:600;font-size:13px;color:var(--mute)}
+.billed .bv{font-weight:700;font-size:14px}
+.lines{margin-top:16px;display:grid;gap:12px}
+.lines div{display:flex;justify-content:space-between}
+.explain{position:absolute;left:600px;top:212px;width:416px;padding:20px 20px 12px;background:#111;border-radius:16px}
+.explain .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lower{position:absolute;left:64px;top:620px;width:952px;display:flex;flex-direction:column;gap:39px}
+.copy{display:flex;flex-direction:column;gap:20px}
+.footer{position:absolute;left:64px;bottom:64px;width:952px}
+</style></head>
+<body class="portrait">
+<svg class="wave" width="1080" height="640" viewBox="0 0 1080 640">
+  <path d="M0 0 H1080 V488 C860 568 640 578 420 548 C260 526 120 528 0 568 Z" fill="#0e0e0e"/>
+  <path d="M0 584 C120 544 260 542 420 564 C640 594 860 584 1080 504" fill="none" stroke="#ff0000" stroke-width="2"/>
+</svg>
+
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<!-- HERO: one coherent scenario (here: IDOR). Every element must describe the same event. -->
+<div class="browser">
+  <div class="chrome"><b></b><b></b><b></b>
+    <div class="addr"><i>{{icon:lock}}</i><span>portal.yourcompany.com/invoices/<em>1042</em></span></div>
+  </div>
+  <div class="topbar"><span class="brandname">Customer Portal</span><span class="sep"></span>
+    <span class="who"><i>{{icon:circle-user-round}}</i>Signed in as <b>Customer A</b></span></div>
+  <div class="card inv">
+    <div class="ih"><div><div class="h3" style="font-size:20px;line-height:26px">Invoice #1042</div><div class="small">Issued 02 Dec 2026</div></div><span class="tag grey">Due</span></div>
+    <div class="card risk billed"><span class="bl">Billed to</span><span class="bv">Customer B · Northwind Ltd</span></div>
+    <div class="lines"><div><span class="skel" style="width:220px"></span><span class="skel" style="width:72px"></span></div><div><span class="skel" style="width:220px"></span><span class="skel" style="width:72px"></span></div><div><span class="skel" style="width:220px"></span><span class="skel" style="width:72px"></span></div></div>
+  </div>
+  <div class="pin" style="left:424px;top:9px">1</div>
+  <div class="pin" style="left:500px;top:215px">2</div>
+</div>
+
+<div class="card explain shadow steps">
+  <div class="head"><span class="h3" style="font-size:16px;line-height:20px">How the tester found it</span><span class="label">Illustrative</span></div>
+  <div class="st"><span class="num grey">A</span><div><div class="tt">Signed in as Customer A</div><div class="ss">Their own invoice is #1041</div></div></div>
+  <div class="st"><span class="num">1</span><div><div class="tt">Changed the ID in the URL</div><div class="ss">/invoices/1041 → /invoices/1042</div></div></div>
+  <div class="st"><span class="num">2</span><div><div class="tt">Got Customer B's invoice</div><div class="ss">The server never checked ownership</div></div></div>
+  <div class="result"><span>Finding</span><span class="tag red" style="text-transform:none;font-size:13px;letter-spacing:0">Broken access control (IDOR)</span></div>
+</div>
+
+<div class="lower">
+  <div class="copy">
+    <div class="eyebrow">Web Application VAPT</div>
+    <div class="h1">Find the flaws<br><span class="accent">before attackers do.</span></div>
+    <p class="sub">Automated scanning plus <b>thorough manual testing</b>, simulating real-world attacks.</p>
+  </div>
+  <div class="cells c3">
+    <div class="cell"><div class="ico red"><i>{{icon:text-cursor-input}}</i></div><div><div class="t">Input validation</div><div class="s">XSS · SQLi · CSRF</div></div></div>
+    <div class="cell"><div class="ico red"><i>{{icon:key-round}}</i></div><div><div class="t">Authentication</div><div class="s">Login &amp; credentials</div></div></div>
+    <div class="cell"><div class="ico red"><i>{{icon:cookie}}</i></div><div><div class="t">Session management</div><div class="s">Tokens &amp; logout</div></div></div>
+    <div class="cell"><div class="ico red"><i>{{icon:user-lock}}</i></div><div><div class="t">Access controls</div><div class="s">IDOR &amp; user roles</div></div></div>
+    <div class="cell"><div class="ico red"><i>{{icon:workflow}}</i></div><div><div class="t">Business logic</div><div class="s">Flows attackers abuse</div></div></div>
+    <div class="cell"><div class="ico red"><i>{{icon:list-checks}}</i></div><div><div class="t">OWASP guidelines</div><div class="s">WSTG · ASTG · MASTG</div></div></div>
+  </div>
+  <div class="stats s3">
+    <div class="stat"><div class="v">100+</div><div class="l">Web apps secured</div></div>
+    <div class="stat"><div class="v">3–5 days</div><div class="l">Typical basic web app test</div></div>
+    <div class="stat"><div class="v">6 phases</div><div class="l">From scoping to retesting</div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="contact"><i>{{icon:mail}}</i>Accedere.presales1@accedere.io</div>
+  <div class="btn">Get Security Audit<i>{{icon:arrow-right}}</i></div>
+</div>
+</body></html>

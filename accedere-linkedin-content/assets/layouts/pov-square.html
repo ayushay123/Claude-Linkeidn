@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Point of view (square 1080x1080)
+     Use for: an opinion or principle from Team Accedere. Typography only, no illustration.
+     Rules: attribute to "Team Accedere" unless a real, named person approved the quote. One idea, 12-24 words. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.header{position:absolute;left:64px;top:64px;width:952px}
+.q{position:absolute;left:64px;top:268px;width:952px;display:flex;flex-direction:column;gap:40px}
+.mark{width:64px;height:64px;color:var(--red);margin-left:-4px}
+.mark i{display:block;width:64px;height:64px}
+.mark svg.ic{stroke-width:1.5}
+.who{display:flex;align-items:center;gap:16px}
+.who .line{width:48px;height:2px;background:var(--red)}
+.who .n{font-weight:700;font-size:22px}
+.who .r{font-weight:500;font-size:17px;color:var(--mute)}
+.bottom{position:absolute;left:64px;bottom:64px;width:952px;display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line)}
+</style></head>
+<body class="square">
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<div class="q">
+  <div class="mark"><i>{{icon:quote}}</i></div>
+  <div class="h-xl">A pentest report is only useful if your developers <span class="accent">can fix what's in it.</span></div>
+  <div class="who"><span class="line"></span><div><div class="n">Team Accedere</div><div class="r">Offensive security, TeamRed</div></div></div>
+</div>
+
+<div class="bottom">
+  <div class="body">Every finding ships with steps to reproduce and a fix.</div>
+  <div class="btn ghost">Read our whitepapers<i>{{icon:arrow-right}}</i></div>
+</div>
+</body></html>

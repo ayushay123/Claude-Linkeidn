@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Scenario explainer (landscape 1200x675)
+     Use for: a news or threat topic, explained as ONE attack path diagram.
+     Structure: left column (logo / eyebrow + headline + sub + framework chips / CTA) locked to the panel's
+                top and bottom edges; right panel with a vertical flow: source -> pivot -> targets.
+     Connectors are drawn by the script from the real layout (orthogonal lines; red = attack path). -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.left{position:absolute;left:64px;top:64px;width:480px;height:547px;display:flex;flex-direction:column;justify-content:space-between}
+.copy{display:flex;flex-direction:column;gap:24px}
+.h1{font-size:62px;line-height:68px}
+.chips{display:flex;gap:8px}
+.cta{display:flex;align-items:center;gap:16px;height:44px}
+.url{font-weight:600;font-size:15px;color:var(--mute)}
+.panel{position:absolute;left:600px;top:64px;width:536px;height:547px;padding:28px 32px 32px}
+.ph{display:flex;align-items:center;justify-content:space-between;height:24px}
+.flow{position:relative;height:418px;margin-top:24px;display:flex;flex-direction:column;justify-content:space-between}
+.node{position:relative;display:flex;align-items:center;gap:14px;padding:0 16px;height:64px;z-index:1}
+.node .ct{font-weight:700;font-size:15px;line-height:20px}
+.node .cs{font-weight:500;font-size:12.5px;line-height:16px;color:var(--mute)}
+.ok{margin-left:auto;font-weight:700;font-size:12px;color:var(--ok)}
+.pivot{height:194px;flex-direction:column;align-items:stretch;justify-content:center;gap:12px}
+.pivot .top{display:flex;align-items:center;gap:14px}
+.pivot .tag{position:absolute;right:16px;top:-12px}
+.rows{display:grid;gap:8px}
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.targets .node{padding:0 12px;gap:10px;white-space:nowrap}
+.targets .ct{font-size:13.5px}
+.risk .cs{color:#ff4d4d}
+svg.wires{position:absolute;inset:0;z-index:0;overflow:visible}
+</style></head>
+<body class="landscape">
+<div class="left">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="copy">
+    <div class="eyebrow">Threat brief · AI security</div>
+    <div class="h1">Who's guarding<br><span class="accent">the guardrail?</span></div>
+    <p class="sub">AI security tools can <b>reach your internal network</b>.<br>Test them the way attackers will.</p>
+    <div class="chips"><span class="chip">OWASP Top 10 for LLMs</span><span class="chip">MITRE ATLAS</span><span class="chip">NIST AI RMF</span></div>
+  </div>
+  <div class="cta"><div class="btn">AI/LLM Penetration Testing</div><span class="url">teamred.accedere.io</span></div>
+</div>
+
+<div class="panel">
+  <div class="ph"><span class="h3" style="font-size:16px;line-height:20px">How a guardrail becomes a pivot</span><span class="label">Illustrative</span></div>
+  <div class="rule" style="margin-top:20px"></div>
+  <div class="flow" id="flow">
+    <svg class="wires" id="wires"></svg>
+    <div class="card node" id="src"><div class="ico"><i>{{icon:bot}}</i></div><div><div class="ct">Customer LLM app</div><div class="cs">Prompts · RAG · Tools</div></div><span class="ok">Protected</span></div>
+    <div class="card risk node pivot" id="pivot">
+      <span class="tag red">Pivot point</span>
+      <div class="top"><div class="ico red"><i>{{icon:shield-alert}}</i></div><div><div class="ct">AI Guardrail</div><div class="cs">Trusted, with network access</div></div></div>
+      <div class="rows">
+        <div class="srow">Prompt filtering<b>Active</b></div>
+        <div class="srow">Policy checks<b>Active</b></div>
+        <div class="srow bad">Outbound requests<b>Unrestricted</b></div>
+      </div>
+    </div>
+    <div class="targets">
+      <div class="card node" id="t1"><div class="ico sm"><i>{{icon:server}}</i></div><div><div class="ct">billing-api</div><div class="cs">10.0.4.12</div></div></div>
+      <div class="card node" id="t2"><div class="ico sm"><i>{{icon:database}}</i></div><div><div class="ct">hr-database</div><div class="cs">10.0.4.20</div></div></div>
+      <div class="card risk node" id="t3" data-hit><div class="ico sm red"><i>{{icon:lock-keyhole}}</i></div><div><div class="ct">admin-panel</div><div class="cs">Reached</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Orthogonal connectors from the real layout. Grey = normal flow, red = the attack path (to [data-hit]).
+const f=document.getElementById('flow').getBoundingClientRect(), w=document.getElementById('wires');
+const r=el=>{const b=el.getBoundingClientRect();return{t:b.top-f.top,b:b.bottom-f.top,cx:Math.round(b.left-f.left+b.width/2)+.5}};
+const src=r(document.getElementById('src')), pv=r(document.getElementById('pivot'));
+const ts=[...document.querySelectorAll('.targets .node')].map(el=>({...r(el),hit:el.hasAttribute('data-hit')}));
+const mid=Math.round((pv.b+ts[0].t)/2)+.5; let d='';
+const L=(p,c,s)=>d+=`<path d="${p}" stroke="${c}" stroke-width="${s}" fill="none" stroke-linejoin="round"/>`;
+L(`M${src.cx} ${src.b} V${pv.t}`,'#3a3a3a',1.5);
+L(`M${pv.cx} ${pv.b} V${mid}`,'#3a3a3a',1.5);
+ts.forEach(t=>{ if(!t.hit){ L(`M${pv.cx} ${mid} H${t.cx} V${t.t}`,'#3a3a3a',1.5);} });
+ts.filter(t=>t.hit).forEach(t=>{ L(`M${pv.cx} ${mid} H${t.cx} V${t.t-6}`,'#ff0000',2);
+  d+=`<path d="M${t.cx-5} ${t.t-8} L${t.cx} ${t.t-1} L${t.cx+5} ${t.t-8}" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`; });
+d+=`<rect x="${pv.cx-4}" y="${mid-4}" width="8" height="8" rx="2" fill="#ff0000"/>`;
+w.setAttribute('width',f.width); w.setAttribute('height',f.height); w.innerHTML=d;
+</script>
+</body></html>

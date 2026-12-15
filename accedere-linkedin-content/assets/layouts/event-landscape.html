@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Event / webinar (landscape 1200x675)
+     Use for: a REAL, confirmed Accedere event only. Title, date, time and agenda must come from the user.
+     The sample text below is a placeholder event: replace every line before use, never publish as is. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.header{position:absolute;left:64px;top:64px;width:1072px}
+.copy{position:absolute;left:64px;top:148px;width:560px;display:flex;flex-direction:column;gap:18px}
+.copy .h1{font-size:50px;line-height:56px}
+.agenda{position:absolute;left:672px;top:148px;width:464px;padding:24px 24px 8px}
+.agenda .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ag{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ag .t{font-weight:700;font-size:16px;line-height:22px}
+.ag .s{font-weight:500;font-size:13px;line-height:18px;color:var(--mute)}
+.footer{position:absolute;left:64px;bottom:64px;width:1072px}
+.when{display:flex;align-items:center;gap:28px}
+.when .contact{gap:10px}
+</style></head>
+<body class="landscape">
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<div class="copy">
+  <div class="eyebrow">Live webinar</div>
+  <div class="h1">Testing LLM apps:<br><span class="accent">from prompt to breach.</span></div>
+  <p class="sub">How testers probe AI features for prompt injection and data leaks.</p>
+</div>
+
+<div class="card agenda">
+  <div class="head"><span class="label">What we'll cover</span><span class="tag grey">45 min</span></div>
+  <div class="ag"><span class="ico sm"><i>{{icon:messages-square}}</i></span><div><div class="t">Prompt injection, live</div><div class="s">Direct and indirect, with examples</div></div></div>
+  <div class="ag"><span class="ico sm"><i>{{icon:database}}</i></span><div><div class="t">When the model can reach data</div><div class="s">Tools, plugins and RAG sources</div></div></div>
+  <div class="ag"><span class="ico sm"><i>{{icon:list-checks}}</i></span><div><div class="t">A test plan you can reuse</div><div class="s">Mapped to OWASP LLM Top 10</div></div></div>
+</div>
+
+<div class="footer">
+  <div class="when">
+    <div class="contact"><i>{{icon:calendar}}</i>Thu, 21 Jan 2027</div>
+    <div class="contact"><i>{{icon:clock}}</i>4:00 PM IST</div>
+  </div>
+  <div class="btn">Register<i>{{icon:arrow-right}}</i></div>
+</div>
+</body></html>

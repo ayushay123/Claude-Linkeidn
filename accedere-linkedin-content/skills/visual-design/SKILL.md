@@ -1,0 +1,80 @@
+---
+name: visual-design
+description: How to make Accedere TeamRed LinkedIn visuals. Covers the layout library (spotlight, scenario, carousel, stat, checklist, myth vs reality, point of view, event, greeting), when to use each, the black/red Quicksand design system, technical realism rules, and the render-and-check script. Use when choosing a layout, writing an image brief, or building or reviewing a TeamRed image or carousel.
+---
+
+# Accedere TeamRed: visual design
+
+Visuals are built as HTML from the layout library and rendered to PNG/PDF with `scripts/render.cjs`. This gives exact Quicksand type, the real Accedere logo, pixel-perfect alignment and text that never gets mangled, which AI image generators cannot guarantee.
+
+Plugin folders (find the plugin root with `echo $CLAUDE_PLUGIN_ROOT`, or `find ~/.claude/plugins -path '*accedere-linkedin-content*/scripts/render.cjs' | head -1`):
+- `assets/layouts/*.html`: the layouts. Each file starts with a comment saying what it is for and its rules.
+- `assets/system.css`: the design system (tokens and components). Use its classes; don't invent new colours or fonts.
+- `assets/icons/*.svg`: Lucide icons, inserted with `{{icon:name}}`. Only names in that folder work.
+- `assets/brand/accedere-mark.png`: the logo, inserted with `{{assets}}/brand/accedere-mark.png`.
+
+## The layout library
+
+LinkedIn research (Socialinsider and Dataslayer 2025–26 benchmarks) shows document carousels get the highest engagement for B2B pages (around 6.6–7%), then single images (around 5.3%). Portrait 4:5 (1080×1350) takes the most feed space on mobile. So prefer the carousel and the portrait formats, and mix in the others for variety.
+
+| Layout file | Format | Use it for | Avoid when |
+|---|---|---|---|
+| `carousel.html` | PDF, 1080×1350 slides | Explainers: "5 places attackers test first", how an attack works step by step, a framework | The point fits in one sentence |
+| `spotlight-portrait.html` | 1080×1350 | Introducing one TeamRed service, with one realistic scenario as the hero | News posts |
+| `scenario-landscape.html` | 1200×675 | A news or CVE breakdown: one attack path drawn from source to impact | The research brief can't describe the path accurately |
+| `checklist-portrait.html` | 1080×1350 | Save-worthy practical advice: "before you go live", "6 things to check" | Fewer than 4 solid items |
+| `stat-square.html` | 1080×1080 | One approved proof point or one sourced statistic | The number isn't approved or sourced |
+| `myth-reality-square.html` | 1080×1080 | Correcting a common misconception | The "reality" can't be backed up |
+| `pov-square.html` | 1080×1080 | An opinion or principle from Team Accedere; typography only | You need to explain something technical |
+| `event-landscape.html` | 1200×675 | A real, confirmed webinar or event (details come from the user) | The event isn't confirmed |
+| `greeting-square.html` | 1080×1080 | Festivals, New Year, national days; no sales message | Any promotional post |
+
+**Rotation:** read the `format:` field of the 5 most recent drafts in `drafts/`. Don't use the same layout as the last 2 posts unless the user asks for it. Aim for roughly 1 carousel in every 3 posts.
+
+Text-only posts are fine too: when the post is a short opinion, ask whether it needs a visual at all.
+
+## Design rules (all layouts)
+- **Font:** Quicksand only (the `Q` family in system.css). Weights 500–700.
+- **Grid:** 64 px safe margin on every side. Everything with text sits inside it. Align edges to each other; keep gaps equal within a group (16, 20, 24 or 40 px).
+- **Flat:** no glows, 3D tilt, grain, lens flares or decorative gradients. Depth comes from #0b0b0b–#1c1c1c surfaces and 1 px #2a2a2a lines.
+- **Red (#FF0000)** marks only: risk (the vulnerable element, the finding, the attack path), the one primary CTA button, the eyebrow label and the headline's accent line. **Numbers and stats are always white**, including suffixes and units ("100+", "3–5 days").
+- **Logo** top-left, with "Accedere" in white. Site link top-right.
+- **One idea per image.** At most about 25 words outside a UI mockup.
+- **CTA:** "Get Security Audit" with Accedere.presales1@accedere.io, or a softer one ("Read our whitepapers") for opinion posts. Greetings have no CTA.
+
+## Technical realism (mandatory)
+Readers are security practitioners. An unrealistic scene hurts credibility more than having no scene.
+- **One scenario per image**, from start to finish. Never combine unrelated vulnerabilities in one screen.
+- **Every element tells the same story:** URL, page content, user identity, highlighted field and explanation all describe the same event.
+- **Mechanically correct**, per OWASP or MITRE definitions. If unsure, keep it simple rather than wrong.
+- **No invented numbers:** no severity labels, CVSS scores, counts or outcomes unless they are in the research brief. Label demo scenes "Illustrative" and use neutral names (Customer A/B, yourcompany.com).
+- **Proof points** only from `teamred-company-profile`, exactly as written there.
+- **Consistent with the post:** the image shows what the post says, nothing more.
+
+## How to build one
+1. Copy the chosen layout to `drafts/<draft-name>.visual.html` (the same base name as the draft `.md`).
+2. Replace the content. Keep the structure, classes and spacing. Remove the layout's sample text completely.
+3. Render it: `node <plugin>/scripts/render.cjs drafts/<name>.visual.html drafts/<name>`.
+   - Exit code 0 means the checks passed; 1 means problems (listed in the JSON); 2 means a setup error (for example Playwright is missing: `npm install -g playwright && npx playwright install chromium`).
+   - The checks catch: a font other than Quicksand, leftover placeholders, text outside the safe area, text spilling out of or clipped by its box, overlapping or covered text, and images that failed to load.
+4. **Look at the preview** (`<name>.preview.png`, or the contact sheet for a carousel) with the Read tool. Check by eye: alignment, equal gaps, nothing cramped, no large empty areas, red used only as the rules say, every claim matches the post.
+5. Fix and render again until the checks pass and it looks right. Usually 1–3 rounds.
+
+Outputs: `<name>.png` (2× resolution, for upload), `<name>.preview.png` and, for carousels, `<name>.pdf` (upload this to LinkedIn as a document) plus `<name>-NN.png` per slide.
+
+Escape hatches, used sparingly: `data-bleed` on an element that intentionally touches the edge; `data-allow-overlap` on decorative text that sits on purpose over another element.
+
+## Carousel rules
+- 5–10 slides, all 1080×1350. Slide 1 is the hook (a promise, not a summary); the last slide is the CTA.
+- Every slide has the header (logo plus "n / total") and the bottom bar (site plus "Swipe", except the last).
+- One point per slide: a number, a short headline, one or two lines of body, and one concrete example.
+- Same structure on every middle slide so the reader learns the pattern.
+
+## Image brief format (used by the post maker)
+```
+Layout: <layout file name> — <size>
+On-image text:
+- "<line>" (in reading order; mark which line is the red accent)
+Hero / content: <what the scenario, list, stat or slides show, and which fact from the brief backs each element>
+Alt text: <one sentence>
+```

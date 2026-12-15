@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Checklist (portrait 1080x1350)
+     Use for: practical, save-worthy advice ("Before you go live...", "6 things to check").
+     Rules: 5-6 items. Each item is a concrete, checkable action with a one-line why. Items must be
+            accurate defensive guidance (OWASP / vendor docs), never vague ("be secure"). -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.header{position:absolute;left:64px;top:64px;width:952px}
+.copy{position:absolute;left:64px;top:164px;width:952px;display:flex;flex-direction:column;gap:20px}
+.list{position:absolute;left:64px;top:424px;width:952px}
+.check{padding:26px 0;grid-template-columns:36px 1fr;gap:20px}
+.box{width:36px;height:36px}
+.check .t{font-size:24px;line-height:32px}
+.check .s{font-size:17px;line-height:24px;margin-top:4px}
+.box{color:var(--red);border-color:var(--red-line);background:var(--red-wash)}
+.footer{position:absolute;left:64px;bottom:64px;width:952px}
+</style></head>
+<body class="portrait">
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<div class="copy">
+  <div class="eyebrow">Web app security checklist</div>
+  <div class="h1">Before you go live,<br><span class="accent">check these six.</span></div>
+  <p class="sub">The issues we see most often in web application tests.</p>
+</div>
+
+<div class="list">
+  <div class="check"><div class="box"><i>{{icon:check}}</i></div><div><div class="t">Every request checks who owns the record</div><div class="s">Changing an ID in the URL must never show another user's data.</div></div></div>
+  <div class="check"><div class="box"><i>{{icon:check}}</i></div><div><div class="t">Login has rate limits and MFA</div><div class="s">Unlimited attempts make password guessing cheap.</div></div></div>
+  <div class="check"><div class="box"><i>{{icon:check}}</i></div><div><div class="t">Sessions end on logout and expire</div><div class="s">A stolen token should stop working when the user leaves.</div></div></div>
+  <div class="check"><div class="box"><i>{{icon:check}}</i></div><div><div class="t">Queries are parameterised</div><div class="s">User input is never pasted into SQL or shell commands.</div></div></div>
+  <div class="check"><div class="box"><i>{{icon:check}}</i></div><div><div class="t">Secrets are out of code and repos</div><div class="s">API keys belong in a secrets manager, not in Git history.</div></div></div>
+  <div class="check"><div class="box"><i>{{icon:check}}</i></div><div><div class="t">Dependencies are scanned for known CVEs</div><div class="s">Most apps ship more third-party code than their own.</div></div></div>
+</div>
+
+<div class="footer">
+  <div class="contact"><i>{{icon:mail}}</i>Accedere.presales1@accedere.io</div>
+  <div class="btn">Get Security Audit<i>{{icon:arrow-right}}</i></div>
+</div>
+</body></html>
