@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Meme, "Nobody: / Absolutely nobody:" (portrait 1080x1350)
+     Use for: a text setup and one punchline line, with a small illustration of what the punchline does.
+     Background stays the normal black brand look; the meme sits inside the white .memebox.
+     Rules: original artwork only (never a copyrighted meme image, character, film still or celebrity).
+            Laugh at the situation, never at a person, company, client or breach victim.
+            Every item must be technically true. Soft CTA only. The memefoot names the one service. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.header{position:absolute;left:64px;top:64px;width:952px}
+.lines{display:flex;flex-direction:column;gap:22px}
+.ln{font-weight:700;font-size:46px;line-height:54px;color:#111}
+.ln.mute{color:#9a9a9a}
+.shot{flex:1;border-radius:16px;overflow:hidden;border:1px solid #dcdcdc;background:#f4f4f4;display:flex;flex-direction:column}
+.chrome2{height:64px;display:flex;align-items:center;gap:10px;padding:0 20px;background:#e9e9e9;border-bottom:1px solid #dcdcdc}
+.chrome2 b{width:12px;height:12px;border-radius:50%;background:#c4c4c4;flex:none}
+.bar{margin-left:10px;flex:1;height:40px;border-radius:9px;background:#fff;border:1px solid #d6d6d6;display:flex;align-items:center;gap:10px;padding:0 14px;font-weight:600;font-size:20px;color:#333;white-space:nowrap}
+.bar i{width:18px;height:18px;display:block;color:#8a8a8a}
+.bar s{color:#9a9a9a;text-decoration-thickness:2px}
+.bar em{font-style:normal;color:#fff;background:var(--red);border-radius:6px;padding:1px 8px}
+.page{flex:1;padding:32px;display:flex;flex-direction:column;gap:26px}
+.inv{display:flex;justify-content:space-between;align-items:flex-start}
+.inv .mt{font-size:34px;line-height:40px}
+.inv .ms{font-size:18px;margin-top:4px}
+.res{border-radius:12px;background:#fff;border:1.5px solid var(--red);padding:24px 22px;display:flex;justify-content:space-between;align-items:center}
+.res .ms{font-size:19px}.res .mt{font-size:23px}
+.sk{display:flex;justify-content:space-between}.sk span{height:16px;border-radius:8px;background:#dedede}
+.tot{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid #dcdcdc}
+.tot .ms{font-size:19px}.tot span.blk{width:140px;height:22px;border-radius:8px;background:#cfcfcf}
+.dl{align-self:flex-start;height:48px;padding:0 20px;border-radius:10px;background:#e2e2e2;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#333}
+.dl i{width:18px;height:18px;display:block}
+.note{margin-top:auto;font-weight:600;font-size:17px;line-height:24px;color:#5c5c5c}
+.pill{font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#666;background:#e6e6e6;border-radius:6px;padding:6px 9px}
+</style></head>
+<body class="portrait">
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<div class="memebox">
+  <div class="lines">
+    <div class="ln mute">Nobody:</div>
+    <div class="ln mute">Absolutely nobody:</div>
+    <div class="ln">The pentester at 2 AM, changing one number in your invoice URL:</div>
+  </div>
+  <div class="shot">
+    <div class="chrome2"><b></b><b></b><b></b><div class="bar"><i>{{icon:lock}}</i>portal.yourcompany.com/invoices/<s>1041</s><em>1042</em></div></div>
+    <div class="page">
+      <div class="inv"><div><div class="mt">Invoice #1042</div><div class="ms">Signed in as Customer A</div></div><span class="pill">Illustrative</span></div>
+      <div class="res"><span class="ms">Billed to</span><span class="mt">Customer B · someone else's company</span></div>
+      <div class="sk"><span style="width:300px"></span><span style="width:90px"></span></div>
+      <div class="sk"><span style="width:240px"></span><span style="width:90px"></span></div>
+      <div class="sk"><span style="width:280px"></span><span style="width:90px"></span></div>
+      <div class="sk"><span style="width:200px"></span><span style="width:90px"></span></div>
+      <div class="tot"><span class="ms">Total due</span><span class="blk"></span></div>
+      <div class="dl"><i>{{icon:file-text}}</i>Download PDF</div>
+      <div class="note">If the server never checks who owns the record, this works. It's called IDOR, and scanners rarely catch it.</div>
+    </div>
+  </div>
+</div>
+
+<div class="memefoot">
+  <div class="svc">Web Application VAPT</div>
+  <div class="btn ghost">Get Security Audit<i>{{icon:arrow-right}}</i></div>
+</div>
+</body></html>

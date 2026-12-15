@@ -30,12 +30,15 @@ LinkedIn research (Socialinsider and Dataslayer 2025–26 benchmarks) shows docu
 | `pov-square.html` | 1080×1080 | An opinion or principle from Team Accedere; typography only | You need to explain something technical |
 | `event-landscape.html` | 1200×675 | A real, confirmed webinar or event (details come from the user) | The event isn't confirmed |
 | `greeting-square.html` | 1080×1080 | Festivals, New Year, national days; no sales message | Any promotional post |
-| `meme-expectation-square.html` | 1080×1080 | The weekly meme: "what they expect" vs "what actually happens", two panels of the same system | The two panels don't show the same system |
-| `meme-chat-square.html` | 1080×1080 | The weekly meme: a 3–5 message exchange (e.g. Developer and Pentester) with a true punchline | The punchline needs a long explanation |
+| `meme-starter-pack.html` | 1080×1350 | The weekly meme: a "starter pack" collage of 6 familiar objects that add up to one risky habit | Any tile is untrue or mocks someone |
+| `meme-nobody.html` | 1080×1350 | The weekly meme: "Nobody: / Absolutely nobody:" setup, then a punchline and a small realistic screen showing it | The screen doesn't show exactly what the punchline says |
+| `meme-levels.html` | 1080×1350 | The weekly meme: "Levels of…" with 4 rising tiers (expanding-brain structure, drawn with icons); the top tier is the right practice | The tiers aren't in a true order |
 
 **Rotation:** read the `format:` field of the 5 most recent drafts in `drafts/`. Don't use the same layout as the last 2 posts unless the user asks for it. Aim for roughly 1 carousel in every 3 posts.
 
-**Weekly mix:** each week has two posts and one meme (see `linkedin-writing`). Memes use the two meme layouts, alternating week to week; the two posts use the other layouts, and at least one in two weeks should be a carousel.
+**Weekly mix:** each week has two posts and one meme (see `linkedin-writing`). Memes rotate through the three meme layouts week to week; the two posts use the other layouts, and at least one in two weeks should be a carousel.
+
+**Meme look:** the normal black brand background with the meme inside a white box (`.memebox`), and the service name in red under it. The formats follow what works in security and developer communities on Reddit (r/cybersecurity, r/sysadmin, r/ProgrammerHumor): starter packs, "Nobody:" setups and "levels of" tiers.
 
 **Memes:** original formats only. Never recreate a known meme image, character, film still or celebrity. Laugh at the situation, never at a person, company or breach victim. Both the setup and the punchline must be technically correct.
 

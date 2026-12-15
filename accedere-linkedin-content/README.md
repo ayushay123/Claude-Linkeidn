@@ -46,7 +46,7 @@ Publishing to LinkedIn happens outside the plugin: paste the post and upload the
 | `agents/linkedin-post-maker.md` | Writes the post and the image brief |
 | `agents/visual-designer.md` | Builds, renders and checks the image or carousel |
 | `skills/visual-design` | Layout catalogue (when to use each), design and realism rules, render steps |
-| `assets/layouts/` | 11 HTML layouts: carousel, service spotlight, scenario breakdown, checklist, stat, myth vs reality, point of view, event, greeting, and two meme formats |
+| `assets/layouts/` | 12 HTML layouts: carousel, service spotlight, scenario breakdown, checklist, stat, myth vs reality, point of view, event, greeting, and three meme formats (starter pack, "Nobody:", levels) in a white box on the brand background |
 | `assets/` | Design system CSS, Quicksand fonts (OFL), Lucide icons (ISC), Accedere logo |
 | `scripts/render.cjs` | Renders a layout to an editable `.pptx` and runs alignment, font and overlap checks |
 | `skills/teamred-company-profile` | Services, URLs, approved proof points, CTAs: the only source for claims about Accedere |
