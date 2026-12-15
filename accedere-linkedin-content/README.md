@@ -18,6 +18,15 @@ A Claude Code plugin that turns Accedere TeamRed's daily LinkedIn routine into o
 
 (If another plugin also has a `generate-post` command, use `/accedere-linkedin-content:generate-post`.)
 
+### Weekly batch
+
+```
+/weekly-posts
+/weekly-posts focus on API and cloud
+```
+
+Plans and produces one week: **two posts and one meme**, each on a different TeamRed service, rotating services across weeks. It asks for approval of the plan, the three texts and the three visuals, then saves each draft with its `.pptx` and writes `drafts/week-<YYYY-Www>.md` with a suggested posting day for each.
+
 1. **Topic selector** proposes 3 current, sourced topics, each tied to a TeamRed service. You pick one, ask for changes, or say "more".
 2. **Content preparator** researches it and checks every fact against sources. Anything it can't verify is excluded from the post.
 3. **LinkedIn post maker** writes the post (hook, body, CTA, 3–5 hashtags), an alternative hook and an image brief. You approve it or ask for changes.
@@ -30,13 +39,14 @@ Publishing to LinkedIn happens outside the plugin: paste the post and upload the
 
 | Part | Purpose |
 |---|---|
-| `commands/generate-post.md` | Runs the workflow and the approval steps |
+| `commands/generate-post.md` | Runs the single-post workflow and the approval steps |
+| `commands/weekly-posts.md` | Runs the weekly batch: two posts and one meme |
 | `agents/topic-selector.md` | Finds and ranks topics (web search) |
 | `agents/content-preparator.md` | Researches and fact-checks |
 | `agents/linkedin-post-maker.md` | Writes the post and the image brief |
 | `agents/visual-designer.md` | Builds, renders and checks the image or carousel |
 | `skills/visual-design` | Layout catalogue (when to use each), design and realism rules, render steps |
-| `assets/layouts/` | 9 HTML layouts: carousel, service spotlight, scenario breakdown, checklist, stat, myth vs reality, point of view, event, greeting |
+| `assets/layouts/` | 11 HTML layouts: carousel, service spotlight, scenario breakdown, checklist, stat, myth vs reality, point of view, event, greeting, and two meme formats |
 | `assets/` | Design system CSS, Quicksand fonts (OFL), Lucide icons (ISC), Accedere logo |
 | `scripts/render.cjs` | Renders a layout to an editable `.pptx` and runs alignment, font and overlap checks |
 | `skills/teamred-company-profile` | Services, URLs, approved proof points, CTAs: the only source for claims about Accedere |

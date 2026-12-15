@@ -1,6 +1,6 @@
 ---
 name: visual-design
-description: How to make Accedere TeamRed LinkedIn visuals. Covers the layout library (spotlight, scenario, carousel, stat, checklist, myth vs reality, point of view, event, greeting), when to use each, the black/red Quicksand design system, technical realism rules, and the render-and-check script. Use when choosing a layout, writing an image brief, or building or reviewing a TeamRed image or carousel.
+description: How to make Accedere TeamRed LinkedIn visuals. Covers the layout library (spotlight, scenario, carousel, stat, checklist, myth vs reality, point of view, event, greeting, memes), when to use each, the black/red Quicksand design system, technical realism rules, and the render-and-check script. Use when choosing a layout, writing an image brief, or building or reviewing a TeamRed image or carousel.
 ---
 
 # Accedere TeamRed: visual design
@@ -30,8 +30,14 @@ LinkedIn research (Socialinsider and Dataslayer 2025–26 benchmarks) shows docu
 | `pov-square.html` | 1080×1080 | An opinion or principle from Team Accedere; typography only | You need to explain something technical |
 | `event-landscape.html` | 1200×675 | A real, confirmed webinar or event (details come from the user) | The event isn't confirmed |
 | `greeting-square.html` | 1080×1080 | Festivals, New Year, national days; no sales message | Any promotional post |
+| `meme-expectation-square.html` | 1080×1080 | The weekly meme: "what they expect" vs "what actually happens", two panels of the same system | The two panels don't show the same system |
+| `meme-chat-square.html` | 1080×1080 | The weekly meme: a 3–5 message exchange (e.g. Developer and Pentester) with a true punchline | The punchline needs a long explanation |
 
 **Rotation:** read the `format:` field of the 5 most recent drafts in `drafts/`. Don't use the same layout as the last 2 posts unless the user asks for it. Aim for roughly 1 carousel in every 3 posts.
+
+**Weekly mix:** each week has two posts and one meme (see `linkedin-writing`). Memes use the two meme layouts, alternating week to week; the two posts use the other layouts, and at least one in two weeks should be a carousel.
+
+**Memes:** original formats only. Never recreate a known meme image, character, film still or celebrity. Laugh at the situation, never at a person, company or breach victim. Both the setup and the punchline must be technically correct.
 
 Text-only posts are fine too: when the post is a short opinion, ask whether it needs a visual at all.
 

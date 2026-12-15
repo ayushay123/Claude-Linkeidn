@@ -33,6 +33,16 @@ Choose 3–5: one broad, one or two topical and one brand tag.
 ## Variants to offer
 When asked for options, give at most **two hook variants** for the same body, not two different posts.
 
+## Weekly mix
+Every week TeamRed publishes **two posts and one meme**, each on a different service, all with a PowerPoint visual. Suggested days: post 1 early in the week (timely), post 2 mid-week (service education), the meme on Friday. Run it with `/weekly-posts`.
+
+## Meme posts
+- **The visual carries the joke.** The caption is short: 30–80 words, a one-line hook that sets up the situation, one or two lines with the true point, then a soft CTA (the service page, or "Tag the developer who said this"). 2–3 hashtags.
+- **Humour rules:** laugh at situations everyone in IT recognises, never at a person, a role in a demeaning way, a company, a client or a breach victim. No fear, no shaming.
+- **It must be true.** The punchline teaches one correct security point that a pentester would agree with. If the joke needs an exaggeration that makes it wrong, drop the joke.
+- **Original formats only** (the meme layouts in `visual-design`). Never describe or recreate a known meme image, character, film still or celebrity.
+- No statistics or news in a meme post; those belong in a regular post.
+
 ## Pre-publish checklist (run before showing a draft)
 - [ ] The hook works on its own before the fold.
 - [ ] Every fact and statistic has a source in the Sources list; nothing marked `UNVERIFIED` is in the post.
