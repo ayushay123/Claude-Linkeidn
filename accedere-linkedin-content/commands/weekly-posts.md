@@ -67,7 +67,7 @@ format: <layout>
 ```
 
 ## Step 5: Visuals (PowerPoint)
-Call **visual-designer** (`accedere-linkedin-content:visual-designer`) for the three drafts **in parallel**, each with its approved post, image brief, sources and draft base name (path without `.md`). Ask each to use a different layout from the other two and from the recent formats, except that the meme uses a meme layout.
+Call **visual-designer** (`accedere-linkedin-content:visual-designer`) for the three drafts **in parallel**, each with its approved post, image brief, sources and draft base name (path without `.md`). Ask each to use a different layout from the other two and from the recent formats, except that the meme uses `meme-template` with its chosen template.
 - If one reports a setup error, show its install command once and stop; the texts are saved.
 - Otherwise show the three previews (Read each `.preview.png`) with the layout used, then ask:
 
@@ -81,6 +81,6 @@ Write `drafts/week-<ISO week>.md` with a table: slot, suggested day, title, serv
 ## Rules
 - Three different services in one week, and prefer services not used in the last 6 weeks.
 - Facts about Accedere come only from the `teamred-company-profile` skill. History, if mentioned: "founded in 2015, with services dating back to 1983".
-- Memes follow the humour rules in `linkedin-writing`: true, kind, original formats only.
+- Memes follow the humour rules in `linkedin-writing`: true, kind, and built on a real, widely used meme template.
 - If web search is unavailable, the timely slot falls back to an evergreen topic. Tell the user.
 - Keep your own messages short; the content is the point.

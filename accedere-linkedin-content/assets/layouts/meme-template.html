@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- LAYOUT: Meme from a real template (square 1080x1080 for wide templates; set body class "portrait" for tall ones)
+     The normal black brand background, with the meme in a white box: a short caption on top, a widely used
+     meme template (downloaded with scripts/meme.cjs), our text placed in the template's slots, and an
+     optional one-line punchline under it.
+     How to use:
+       1. node <plugin>/scripts/meme.cjs list        (pick a template; slots are listed)
+       2. node <plugin>/scripts/meme.cjs fetch <id> drafts   (downloads drafts/meme-<id>.jpg)
+       3. Copy this file next to the image, set the <img src>, and write one .slot per slot from the catalogue
+          (class "fill" or "callout" (catalogue kind "label"), style left/top/width/height in %; data-to="x,y" in % draws an arrow).
+     Rules: the joke must be technically true. Laugh at the situation, never at a person, company, client or
+            breach victim. Never add text or edits that change what a real person in the template appears to say
+            about a real topic beyond the meme's usual use. Soft CTA only. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{assets}}/system.css">
+<style>
+.header{position:absolute;left:64px;top:64px;width:952px}
+.memebox{gap:24px}
+.mcap{font-weight:500;font-size:52px;line-height:60px;letter-spacing:-.6px;color:#111}
+.stage{flex:1;position:relative;min-height:0}
+.tplwrap{position:absolute;left:0;top:0}
+.tplwrap img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.slot{position:absolute;display:flex;align-items:center;color:#111;overflow:hidden;z-index:3}
+.slot.fill{justify-content:center;text-align:center;font-weight:700;padding:2%}
+.slot.callout{background:#fff;border:2px solid #111;padding:8px 12px;font-weight:600;line-height:1.2}
+svg.arrows{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.punch{font-weight:700;font-size:30px;line-height:38px;color:#111}
+</style></head>
+<body class="square">
+<div class="header">
+  <div class="logo"><img src="{{assets}}/brand/accedere-mark.png" alt=""><span>Accedere</span></div>
+  <div class="site"><i>{{icon:globe}}</i>teamred.accedere.io</div>
+</div>
+
+<div class="memebox">
+  <div class="mcap">“It's just one test API key.”</div>
+  <div class="stage" id="stage">
+    <div class="tplwrap" id="tpl">
+      <img src="meme-162372564.jpg" alt="">
+      <svg class="arrows" id="arrows"></svg>
+      <div class="slot callout" style="left:58%;top:66%;width:38%;height:17%" data-to="51,90">Test key committed to a public repo</div>
+      <div class="slot callout" style="left:50%;top:40%;width:30%;height:14%" data-to="43,66">Full access to the staging API</div>
+      <div class="slot callout" style="left:42%;top:14%;width:30%;height:16%" data-to="31,40">Staging reads the production database</div>
+      <div class="slot callout" style="left:2%;top:2%;width:28%;height:12%" data-to="20,24">Every customer record</div>
+    </div>
+  </div>
+  <div class="punch">Secrets in code are never small. Neither is the blast radius.</div>
+</div>
+
+<div class="memefoot">
+  <div class="svc">Source Code Review</div>
+  <div class="btn ghost">Get Security Audit<i>{{icon:arrow-right}}</i></div>
+</div>
+<script>
+window.addEventListener('load', () => {
+  const st = document.getElementById('stage'), w = document.getElementById('tpl'), img = w.querySelector('img');
+  const S = st.getBoundingClientRect(), r = img.naturalWidth / img.naturalHeight;
+  let W = S.width, H = W / r; if (H > S.height) { H = S.height; W = H * r; }
+  Object.assign(w.style, { width: W + 'px', height: H + 'px', left: (S.width - W) / 2 + 'px', top: (S.height - H) / 2 + 'px' });
+  // fit text in every slot
+  w.querySelectorAll('.slot').forEach(s => { let f = s.classList.contains('fill') ? 40 : 26;
+    s.style.fontSize = f + 'px';
+    while (f > 13 && (s.scrollHeight > s.clientHeight + 1 || s.scrollWidth > s.clientWidth + 1)) { f -= 1; s.style.fontSize = f + 'px'; } });
+  // arrows from labels to targets
+  const svg = document.getElementById('arrows');
+  let o = '<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>';
+  w.querySelectorAll('.slot[data-to]').forEach(s => {
+    const [px, py] = s.dataset.to.split(',').map(Number), tx = px / 100 * W, ty = py / 100 * H;
+    const l = s.offsetLeft, t = s.offsetTop, R = l + s.offsetWidth, B = t + s.offsetHeight;
+    const sx = Math.min(Math.max(tx, l + 12), R - 12), sy = ty > B ? B : ty < t ? t : (t + B) / 2;
+    const x0 = (ty >= t && ty <= B) ? (tx < l ? l : R) : sx;
+    o += `<line x1="${x0}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="#111" stroke-width="3" marker-end="url(#ah)"/>`;
+  });
+  svg.innerHTML = o;
+});
+</script>
+</body></html>

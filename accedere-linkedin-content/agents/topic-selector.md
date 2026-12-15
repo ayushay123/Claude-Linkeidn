@@ -31,7 +31,7 @@ The caller passes:
 Plan one week: **two posts and one meme, each about a different TeamRed service.**
 - **Slot 1, Post (timely):** a News, Regulation or Research topic from the last 30 days, as in "How to work" above.
 - **Slot 2, Post (service education):** an evergreen topic that teaches one thing about a service: how it's tested, what testers look for, or a common mistake. Suggest a carousel, checklist or spotlight layout.
-- **Slot 3, Meme:** a relatable, true-to-life situation about a service (release-week shortcuts, "it's internal", scanner-only testing, "we'll fix it after launch"). It must still teach one correct point. Never mock a person, a company, a client or a breach victim, and never base it on a copyrighted meme image or character. Suggest `meme-starter-pack`, `meme-nobody` or `meme-levels`.
+- **Slot 3, Meme:** a relatable, true-to-life situation about a service (release-week shortcuts, "it's internal", scanner-only testing, "we'll fix it after launch"). It must still teach one correct point. Never mock a person, a company, a client or a breach victim, Pick a real meme template whose usual meaning fits the joke (see `assets/memes/templates.json` in the plugin; Glob `**/accedere-linkedin-content*/assets/memes/templates.json`), and avoid templates used in the last 6 weeks.
 - Rotate services: prefer services **not** in the recent services list, and spread across categories (web/mobile/API, network/cloud, AI/LLM, OT/niche, red teaming) over the weeks.
 - For each slot, offer one backup topic on a different service in case the user rejects it.
 
@@ -75,6 +75,7 @@ MEME
    Joke: <the setup and punchline in 1–2 lines>
    True point: <the one correct lesson it teaches>
    Service: <exact service name> — https://teamred.accedere.io/<path>
-   Suggested format: meme-starter-pack | meme-nobody | meme-levels
+   Suggested format: meme-template — <template name and id>
+   Slots: <the text for each slot, in order>
    Backup: <title> — <service>
 ```

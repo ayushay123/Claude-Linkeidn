@@ -46,7 +46,8 @@ Publishing to LinkedIn happens outside the plugin: paste the post and upload the
 | `agents/linkedin-post-maker.md` | Writes the post and the image brief |
 | `agents/visual-designer.md` | Builds, renders and checks the image or carousel |
 | `skills/visual-design` | Layout catalogue (when to use each), design and realism rules, render steps |
-| `assets/layouts/` | 12 HTML layouts: carousel, service spotlight, scenario breakdown, checklist, stat, myth vs reality, point of view, event, greeting, and three meme formats (starter pack, "Nobody:", levels) in a white box on the brand background |
+| `assets/layouts/` | 10 HTML layouts: carousel, service spotlight, scenario breakdown, checklist, stat, myth vs reality, point of view, event, greeting, and a meme layout (a real meme template in a white box on the brand background) |
+| `assets/memes/templates.json`, `scripts/meme.cjs` | Curated meme templates (Drake, Domino Effect, Expanding Brain…) with their text slots; the script downloads a template from Imgflip when a meme is made |
 | `assets/` | Design system CSS, Quicksand fonts (OFL), Lucide icons (ISC), Accedere logo |
 | `scripts/render.cjs` | Renders a layout to an editable `.pptx` and runs alignment, font and overlap checks |
 | `skills/teamred-company-profile` | Services, URLs, approved proof points, CTAs: the only source for claims about Accedere |
@@ -69,6 +70,7 @@ After editing, bump `version` in `.claude-plugin/plugin.json` and in the root `.
 npm install -g playwright pptxgenjs && npx playwright install chromium
 ```
 
+- For memes: network access to api.imgflip.com and i.imgflip.com (templates are downloaded per post).
 - To view or edit the `.pptx` with the right typeface, install the three Quicksand fonts in `assets/fonts/ttf/` (free, SIL Open Font License).
 
 To render a layout by hand: `node scripts/render.cjs assets/layouts/checklist-portrait.html out/checklist` (writes `out/checklist.pptx`).

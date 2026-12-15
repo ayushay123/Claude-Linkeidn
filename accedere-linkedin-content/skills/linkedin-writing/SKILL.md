@@ -40,7 +40,7 @@ Every week TeamRed publishes **two posts and one meme**, each on a different ser
 - **The visual carries the joke.** The caption is short: 30–80 words, a one-line hook that sets up the situation, one or two lines with the true point, then a soft CTA (the service page, or "Tag the developer who said this"). 2–3 hashtags.
 - **Humour rules:** laugh at situations everyone in IT recognises, never at a person, a role in a demeaning way, a company, a client or a breach victim. No fear, no shaming.
 - **It must be true.** The punchline teaches one correct security point that a pentester would agree with. If the joke needs an exaggeration that makes it wrong, drop the joke.
-- **Original formats only** (the meme layouts in `visual-design`). Never describe or recreate a known meme image, character, film still or celebrity.
+- **Real templates, used as they are** (Drake, Domino Effect, Expanding Brain, Distracted Boyfriend…; see `visual-design`). Keep the template's usual meaning. Never use templates tied to tragedies or politics, and never put words in a real person's mouth beyond the meme's usual use.
 - No statistics or news in a meme post; those belong in a regular post.
 
 ## Pre-publish checklist (run before showing a draft)

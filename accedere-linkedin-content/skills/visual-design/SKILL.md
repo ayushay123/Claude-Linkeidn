@@ -1,6 +1,6 @@
 ---
 name: visual-design
-description: How to make Accedere TeamRed LinkedIn visuals. Covers the layout library (spotlight, scenario, carousel, stat, checklist, myth vs reality, point of view, event, greeting, memes), when to use each, the black/red Quicksand design system, technical realism rules, and the render-and-check script. Use when choosing a layout, writing an image brief, or building or reviewing a TeamRed image or carousel.
+description: How to make Accedere TeamRed LinkedIn visuals. Covers the layout library (spotlight, scenario, carousel, stat, checklist, myth vs reality, point of view, event, greeting, memes from real templates), when to use each, the black/red Quicksand design system, technical realism rules, and the render-and-check script. Use when choosing a layout, writing an image brief, or building or reviewing a TeamRed image or carousel.
 ---
 
 # Accedere TeamRed: visual design
@@ -30,17 +30,21 @@ LinkedIn research (Socialinsider and Dataslayer 2025–26 benchmarks) shows docu
 | `pov-square.html` | 1080×1080 | An opinion or principle from Team Accedere; typography only | You need to explain something technical |
 | `event-landscape.html` | 1200×675 | A real, confirmed webinar or event (details come from the user) | The event isn't confirmed |
 | `greeting-square.html` | 1080×1080 | Festivals, New Year, national days; no sales message | Any promotional post |
-| `meme-starter-pack.html` | 1080×1350 | The weekly meme: a "starter pack" collage of 6 familiar objects that add up to one risky habit | Any tile is untrue or mocks someone |
-| `meme-nobody.html` | 1080×1350 | The weekly meme: "Nobody: / Absolutely nobody:" setup, then a punchline and a small realistic screen showing it | The screen doesn't show exactly what the punchline says |
-| `meme-levels.html` | 1080×1350 | The weekly meme: "Levels of…" with 4 rising tiers (expanding-brain structure, drawn with icons); the top tier is the right practice | The tiers aren't in a true order |
+| `meme-template.html` | 1080×1080 (wide templates) or 1080×1350 (tall) | The weekly meme: a **real, widely used meme template** (Drake, Domino Effect, Expanding Brain, Distracted Boyfriend…) with our text in its slots, inside a white box on the brand background | The joke isn't true, or needs a long explanation |
 
 **Rotation:** read the `format:` field of the 5 most recent drafts in `drafts/`. Don't use the same layout as the last 2 posts unless the user asks for it. Aim for roughly 1 carousel in every 3 posts.
 
-**Weekly mix:** each week has two posts and one meme (see `linkedin-writing`). Memes rotate through the three meme layouts week to week; the two posts use the other layouts, and at least one in two weeks should be a carousel.
+**Weekly mix:** each week has two posts and one meme (see `linkedin-writing`). Memes use `meme-template.html` with a different template each week; the two posts use the other layouts, and at least one in two weeks should be a carousel.
 
-**Meme look:** the normal black brand background with the meme inside a white box (`.memebox`), and the service name in red under it. The formats follow what works in security and developer communities on Reddit (r/cybersecurity, r/sysadmin, r/ProgrammerHumor): starter packs, "Nobody:" setups and "levels of" tiers.
+**Memes use real templates, as they are.** Don't invent meme artwork; a meme works because people recognise the template. The look: the normal black brand background, a white box (`.memebox`) holding a short caption, the template image with our text in its slots (black text in blank areas, or white boxes with arrows over the picture, like the classic Domino Effect posts), an optional punchline line, and the service name in red under the box.
 
-**Memes:** original formats only. Never recreate a known meme image, character, film still or celebrity. Laugh at the situation, never at a person, company or breach victim. Both the setup and the punchline must be technically correct.
+How to make one:
+1. `node <plugin>/scripts/meme.cjs list` shows the curated templates in `assets/memes/templates.json`: what each joke structure means and where its text slots are. `node <plugin>/scripts/meme.cjs top` lists Imgflip's current top 100 if none fits (then place the slots by looking at the image).
+2. `node <plugin>/scripts/meme.cjs fetch <id> drafts` downloads the template image into `drafts/` (needs api.imgflip.com and i.imgflip.com; images are fetched per post, never stored in the plugin).
+3. Copy `meme-template.html` to `drafts/<name>.visual.html`, point the `<img>` at the downloaded file, write one `.slot` per slot (`fill` or `callout`, positions in %; `data-to="x,y"` adds an arrow), and set `<body class="square">` for wide templates or `"portrait"` for tall ones. Text is auto-sized to fit each slot.
+4. Render and look at it like any other layout. Keep the template's usual meaning (Drake = reject/prefer, Domino = small cause, huge effect).
+
+**Meme rules:** laugh at the situation, never at a person, company, client or breach victim; the setup and punchline must be technically correct; never put words in a real person's mouth beyond the template's usual use, and avoid templates tied to tragedies or politics (e.g. "George Bush 9/11", "Bernie Sanders"). Templates are film stills and photos owned by others and not licensed for commercial use: this is common practice on LinkedIn, but it carries a small legal risk that the user has chosen to accept.
 
 Text-only posts are fine too: when the post is a short opinion, ask whether it needs a visual at all.
 

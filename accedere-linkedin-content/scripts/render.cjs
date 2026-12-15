@@ -245,7 +245,9 @@ async function checks(page, scope) {
   if (!scope) fail('Set <body class="portrait|square|landscape|carousel">');
   const size = { portrait: [1080, 1350], square: [1080, 1080], landscape: [1200, 675], carousel: [1080, 1350] }[scope];
 
-  const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'acc-visual-')), 'visual.html');
+  // written next to the input so relative paths (e.g. a downloaded meme template) resolve; removed at exit
+  const tmp = path.join(path.dirname(path.resolve(input)), `.render-${process.pid}.html`);
+  process.on('exit', () => { try { fs.unlinkSync(tmp); } catch (_) {} });
   fs.writeFileSync(tmp, out);
   fs.mkdirSync(path.dirname(path.resolve(base)), { recursive: true });
 
