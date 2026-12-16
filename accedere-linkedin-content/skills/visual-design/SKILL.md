@@ -34,7 +34,7 @@ LinkedIn research (Socialinsider and Dataslayer 2025–26 benchmarks) shows docu
 
 **Rotation:** read the `format:` field of the 5 most recent drafts in `drafts/`. Don't use the same layout as the last 2 posts unless the user asks for it. Aim for roughly 1 carousel in every 3 posts.
 
-**Weekly mix:** each week has a Monday insight, a Wednesday how-to and a Friday meme or webinar post (see `linkedin-writing`). Memes use `meme-template.html` with a different template each week; webinar invites use `event-landscape.html`; the other posts use the remaining layouts, and at least one in two weeks should be a carousel.
+**Weekly mix:** each week has a Monday insight, a Wednesday how-to and a Friday meme (see `linkedin-writing`). Memes use `meme-template.html` with a different template each week; webinar extras use `event-landscape.html`; the other posts use the remaining layouts, and at least one in two weeks should be a carousel.
 
 **Memes use real templates, as they are.** Don't invent meme artwork; a meme works because people recognise the template. The look: the normal black brand background, a white box (`.memebox`) holding a short caption, the template image with our text in its slots (black text in blank areas, or white boxes with arrows over the picture, like the classic Domino Effect posts), an optional punchline line, and the service name in red under the box.
 

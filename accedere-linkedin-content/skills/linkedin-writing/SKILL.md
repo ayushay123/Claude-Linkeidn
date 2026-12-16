@@ -37,7 +37,8 @@ When asked for options, give at most **two hook variants** for the same body, no
 TeamRed follows the marketing content plan (`assets/plan/plan-<year>.json`): **three posts a week**, each on a different service, each with a PowerPoint visual, handed to marketing on the Thursday before the week. Run it with `/weekly-posts`.
 - **Monday, Insight:** a point of view on a trend or a lesson learned.
 - **Wednesday, How-to:** tips, frameworks, checklists or a service use case.
-- **Friday, Proof & people:** the webinar invite (about two weeks before the monthly webinar) or recap (the Friday after it); every other Friday, the weekly meme. A customer-win post only from a real, client-approved win the user supplies.
+- **Friday, Meme:** always the weekly meme, every week.
+- **Extras (only on request):** a webinar invite or recap, or a customer win from a real, client-approved win the user supplies. Extras never replace the meme.
 
 ## Webinar posts
 - **Invite:** hook on the problem the session solves (not "Join our webinar!"); 2–3 lines on what attendees will learn; speaker name and role; date, time and time zone; the 45-minute session plus 15-minute Q&A format; one CTA with the registration link. 80–150 words, 3–4 hashtags.

@@ -33,12 +33,19 @@ function loadPlans() {
 function planFor(monday) {
   return loadPlans().find((p) => monday >= p.first_week_monday && monday <= p.last_week_monday);
 }
+const isFri = (s) => d(s).getUTCDay() === 5;
 function allWebinars() {
-  return loadPlans().flatMap((p) => p.webinars.map((w) => ({
-    ...w,
-    invite_friday: add(w.date, -13), // Friday two weeks before the Thursday session
-    recap_friday: add(w.date, 8),    // Friday of the following week
-  })));
+  const list = loadPlans().flatMap((p) => p.webinars).sort((a, b) => a.date.localeCompare(b.date));
+  // Invite: the latest Friday at least 10 days before the session.
+  for (const w of list) { let f = add(w.date, -10); while (!isFri(f)) f = add(f, -1); w.invite_friday = f; }
+  const invites = new Set(list.map((w) => w.invite_friday));
+  // Recap: the first Friday at least 7 days after; if an invite is there, the first Friday after the session.
+  for (const w of list) {
+    let f = add(w.date, 7); while (!isFri(f)) f = add(f, 1);
+    if (invites.has(f)) { f = add(w.date, 1); while (!isFri(f)) f = add(f, 1); }
+    w.recap_friday = f;
+  }
+  return list;
 }
 
 function week(dateStr) {
@@ -55,7 +62,7 @@ function week(dateStr) {
     ],
   };
   if (!plan) {
-    out.slots.push({ slot: 'meme', day: 'Friday', date: friday, type: 'meme', job: 'People & culture: the weekly meme.' });
+    out.slots.push({ slot: 'meme', day: 'Friday', date: friday, type: 'meme', job: 'People & culture: the weekly meme. Always the meme.' });
     out.note = 'This week is outside every content plan in assets/plan/; using the default rhythm.';
     return out;
   }
@@ -65,13 +72,13 @@ function week(dateStr) {
   const web = allWebinars();
   const invite = web.find((w) => w.invite_friday === friday);
   const recap = web.find((w) => w.recap_friday === friday);
-  if (invite) {
-    out.slots.push({ slot: 'webinar-invite', day: 'Friday', date: friday, type: 'webinar-invite', job: 'Webinar invite post.', webinar: invite });
-  } else if (recap) {
-    out.slots.push({ slot: 'webinar-recap', day: 'Friday', date: friday, type: 'webinar-recap', job: 'Webinar recap post.', webinar: recap });
-  } else {
-    out.slots.push({ slot: 'meme', day: 'Friday', date: friday, type: 'meme', job: 'People & culture: the weekly meme (or a real, client-approved customer win the user supplies).' });
-  }
+  // Friday is always the weekly meme (user rule, 2026-12-16). Webinar invites and recaps are
+  // optional extra posts, produced only when the user asks and supplies the details.
+  out.slots.push({ slot: 'meme', day: 'Friday', date: friday, type: 'meme', job: 'People & culture: the weekly meme. Always the meme.' });
+  const extras = [];
+  if (invite) extras.push({ type: 'webinar-invite', suggested_date: friday, webinar: invite, note: 'Optional extra post, only if the user asks and gives the details.' });
+  if (recap) extras.push({ type: 'webinar-recap', suggested_date: friday, webinar: recap, note: 'Optional extra post, only if the user asks and gives the details.' });
+  if (extras.length) out.optional_extras = extras;
   const upcoming = web.find((w) => w.date >= monday && w.date <= add(monday, 6));
   if (upcoming) out.webinar_this_week = { date: upcoming.date, title: upcoming.teamred_title, status: upcoming.status };
   void thursday;

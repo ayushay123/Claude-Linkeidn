@@ -29,9 +29,9 @@ A Claude Code plugin that turns Accedere TeamRed's daily LinkedIn routine into o
 Produces one week of the marketing content plan (`assets/plan/plan-2027.json`, from the 2027 LinkedIn & Webinar Plan):
 - **Monday, Insight:** a point of view on a trend or a lesson learned.
 - **Wednesday, How-to:** tips, checklists or a service use case.
-- **Friday:** the webinar invite (about two weeks before the monthly webinar, third Thursday) or the recap (the Friday after it); every other Friday, the **weekly meme**.
+- **Friday:** always the **weekly meme**.
 
-Over 2027 that is 156 posts: 52 insight, 52 how-to, 24 webinar invites and recaps, and 28 memes. `scripts/plan.cjs` works out each week's slots (`node scripts/plan.cjs week 2027-01-04`, `next`, `webinars`). The webinar titles in the plan are proposals mapped to TeamRed services until marketing confirms them; webinar posts are written only from the real speaker, time, link and takeaways you supply.
+Over 2027 that is 156 posts: 52 insight, 52 how-to and 52 memes. Webinar invites and recaps are optional extra posts, made when you ask and give the details. `scripts/plan.cjs` works out each week's slots (`node scripts/plan.cjs week 2027-01-04`, `next`, `webinars`). The webinar titles in the plan are proposals mapped to TeamRed services until marketing confirms them; webinar posts are written only from the real speaker, time, link and takeaways you supply.
 
 Every post and meme is checked against all earlier drafts, so topics, opening lines, meme templates and jokes never repeat. It asks for approval of the plan, the three texts and the three visuals, saves each draft (dated with its posting day) with its `.pptx`, and writes `drafts/week-<YYYY-Www>.md` with the Thursday hand-off date. It warns when fewer than six posts are banked ahead.
 
@@ -48,7 +48,7 @@ Publishing to LinkedIn happens outside the plugin: paste the post and upload the
 | Part | Purpose |
 |---|---|
 | `commands/generate-post.md` | Runs the single-post workflow and the approval steps |
-| `commands/weekly-posts.md` | Runs the weekly batch from the content plan: Monday insight, Wednesday how-to, Friday meme or webinar post |
+| `commands/weekly-posts.md` | Runs the weekly batch from the content plan: Monday insight, Wednesday how-to, Friday meme (webinar posts as optional extras) |
 | `assets/plan/plan-2027.json`, `scripts/plan.cjs` | The 2027 content plan (weekly rhythm, quarter themes, webinar calendar) and the helper that says what each week needs |
 | `agents/topic-selector.md` | Finds and ranks topics (web search) |
 | `agents/content-preparator.md` | Researches and fact-checks |
