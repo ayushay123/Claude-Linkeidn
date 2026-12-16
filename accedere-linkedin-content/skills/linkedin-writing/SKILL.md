@@ -34,10 +34,18 @@ Choose 3–5: one broad, one or two topical and one brand tag.
 When asked for options, give at most **two hook variants** for the same body, not two different posts.
 
 ## Weekly mix
-Every week TeamRed publishes **two posts and one meme**, each on a different service, all with a PowerPoint visual. Suggested days: post 1 early in the week (timely), post 2 mid-week (service education), the meme on Friday. Run it with `/weekly-posts`.
+TeamRed follows the marketing content plan (`assets/plan/plan-<year>.json`): **three posts a week**, each on a different service, each with a PowerPoint visual, handed to marketing on the Thursday before the week. Run it with `/weekly-posts`.
+- **Monday, Insight:** a point of view on a trend or a lesson learned.
+- **Wednesday, How-to:** tips, frameworks, checklists or a service use case.
+- **Friday, Proof & people:** the webinar invite (about two weeks before the monthly webinar) or recap (the Friday after it); every other Friday, the weekly meme. A customer-win post only from a real, client-approved win the user supplies.
+
+## Webinar posts
+- **Invite:** hook on the problem the session solves (not "Join our webinar!"); 2–3 lines on what attendees will learn; speaker name and role; date, time and time zone; the 45-minute session plus 15-minute Q&A format; one CTA with the registration link. 80–150 words, 3–4 hashtags.
+- **Recap:** open with the most useful takeaway; 3–5 takeaways exactly as the user supplied them; thank the speaker and attendees; CTA to the recording, and a teaser for next month's session if it is confirmed. 100–200 words.
+- Never invent a speaker, time, link, attendee count or quote.
 
 ## Variety (mandatory)
-Every post and every meme must be different from all earlier ones: a new topic or a clearly new angle, a new opening line, and for memes a template and a joke never used before. The plugin's `scripts/history.cjs check` enforces this against all drafts, and `scripts/meme.cjs unused` lists the templates still available. Within a week, the three pieces use three different services and three different layouts.
+Every post and every meme must be different from all earlier ones: a new topic or a clearly new angle, a new opening line, and for memes a template and a joke never used before. The plugin's `scripts/history.cjs check` enforces this against all drafts, and `scripts/meme.cjs unused` lists the templates still available. Within a week, the three posts use three different services and three different layouts.
 
 ## Meme posts
 **What makes a meme work** (follow this before anything else):

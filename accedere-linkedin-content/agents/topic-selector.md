@@ -1,6 +1,6 @@
 ---
 name: topic-selector
-description: Finds timely, sourced cybersecurity topics for Accedere TeamRed LinkedIn posts, each mapped to a specific TeamRed service. In weekly mode it plans the week's two posts and one meme. Use at the start of /generate-post or /weekly-posts, or when the user asks for LinkedIn topic ideas for TeamRed.
+description: Finds timely, sourced cybersecurity topics for Accedere TeamRed LinkedIn posts, each mapped to a specific TeamRed service. In weekly mode it plans the week's Monday insight, Wednesday how-to and Friday meme or webinar post. Use at the start of /generate-post or /weekly-posts, or when the user asks for LinkedIn topic ideas for TeamRed.
 tools: WebSearch, WebFetch, Read, Glob, Grep, Skill
 skills: teamred-company-profile, cybersecurity-research, brand-guidelines
 ---
@@ -31,12 +31,13 @@ The caller passes:
 - If the theme is outside TeamRed's offer (e.g. "GDPR paperwork", "SOC 2 audit"), map it to the nearest testing angle (e.g. "proving controls work with a pentest") and say so in `Why now`. If there is no honest fit, say "No good TeamRed fit for '<theme>'" and propose three general topics instead.
 
 ## Weekly mode
-Plan one week: **two posts and one meme, each about a different TeamRed service.**
-- **Slot 1, Post (timely):** a News, Regulation or Research topic from the last 30 days, as in "How to work" above.
-- **Slot 2, Post (service education):** an evergreen topic that teaches one thing about a service: how it's tested, what testers look for, or a common mistake. Suggest a carousel, checklist or spotlight layout.
-- **Slot 3, Meme:** a relatable, true-to-life situation about a service (release-week shortcuts, "it's internal", scanner-only testing, "we'll fix it after launch"). It must still teach one correct point. Never mock a person, a company, a client or a breach victim, Pick a real meme template **from the unused list** whose usual meaning fits the joke: mapped ones first; if none fits, an unmapped one from Imgflip's top 100. If you are short of ideas, search the web for current meme formats and pick one whose template is in the unused list. Never reuse a template or a joke from the history.
-- Rotate services: prefer services **not** in the recent services list, and spread across categories (web/mobile/API, network/cloud, AI/LLM, OT/niche, red teaming) over the weeks.
-- For each slot, offer one backup topic on a different service in case the user rejects it.
+Plan one week following the content plan the caller passes (from `plan.cjs`): **Monday insight, Wednesday how-to, Friday meme or webinar post**, each about a different TeamRed service.
+- **Monday, Insight:** thought leadership: TeamRed's point of view on a trend or a lesson learned from testing. Prefer a News, Regulation or Research item from the last 30 days, as in "How to work" above, with a confirmed source; an evergreen point of view is fine when nothing current fits. Let the quarter theme guide it (Q1 set the agenda, Q2 show the expertise, Q3 prove the value, Q4 close strong).
+- **Wednesday, How-to:** an evergreen topic that teaches one thing: how a service is tested, what testers look for, a checklist, a framework, or a common mistake. Suggest a carousel, checklist or spotlight layout.
+- **Friday, Meme** (when the plan says meme): a relatable, true-to-life situation about a service (release-week shortcuts, "it's internal", scanner-only testing, "we'll fix it after launch"). It must still teach one correct point. Never mock a person, a company, a client or a breach victim. Pick a real meme template **from the unused list** whose usual meaning fits the joke: mapped ones first; if none fits, an unmapped one from Imgflip's top 100. If you are short of ideas, search the web for current meme formats and pick one whose template is in the unused list. Never reuse a template or a joke from the history.
+- **Friday, Webinar invite or recap** (when the plan says so): do not pick a topic. Repeat the webinar's title, date and service from the plan, and list which details the user still has to supply (speaker, time and time zone, registration link; for a recap, takeaways and recording link).
+- Rotate services: the Monday and Wednesday services differ from each other and from the Friday's, and prefer services **not** in the recent services list, spread across categories (web/mobile/API, network/cloud, AI/LLM, OT/niche, red teaming) over the weeks.
+- For Monday, Wednesday and a meme Friday, offer one backup on a different service.
 
 ## If search fails or finds nothing recent
 Say so in one line at the top. Then propose three **evergreen** topics built on TeamRed services and the 6-step methodology, marked `Evergreen`. Never invent news, dates, CVEs or statistics.
@@ -62,7 +63,7 @@ In weekly mode, use this format instead:
 
 ```
 WEEK PLAN
-POST 1 (timely)
+MONDAY · INSIGHT (<date>)
    Title: <max 12 words>
    Type: News | Regulation | Research
    Why now: <1–2 sentences, with the event date YYYY-MM-DD>
@@ -71,9 +72,9 @@ POST 1 (timely)
    Suggested format: <layout file>
    Source: <Title — Publisher, YYYY-MM-DD — URL>
    Backup: <title> — <service>
-POST 2 (service education)
+WEDNESDAY · HOW-TO (<date>)
    Title / Angle / Service / Suggested format / Backup (same fields; Source only if you used one)
-MEME
+FRIDAY · MEME (<date>)   — or —   FRIDAY · WEBINAR INVITE | WEBINAR RECAP (<date>): Webinar: <title, date> / Service / Details still needed: <list>
    Title: <the situation, max 12 words>
    Joke: <the setup and punchline in 1–2 lines>
    True point: <the one correct lesson it teaches>

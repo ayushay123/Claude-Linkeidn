@@ -1,0 +1,29 @@
+{
+  "source": "2027 LinkedIn & Webinar Plan (marketing deck, December 2026)",
+  "first_week_monday": "2027-01-04",
+  "last_week_monday": "2027-12-27",
+  "posting_days": { "monday": "insight", "wednesday": "how-to", "friday": "proof-people" },
+  "handoff": "Every Thursday, the following week's three posts go to marketing. Keep six approved posts banked (two weeks ahead).",
+  "friday_rule": "The Friday about two weeks before a webinar is the invite post; the first Friday at least a week after it is the recap post; every other Friday is the people & culture slot, filled by the weekly meme (or a real, client-approved customer win the user supplies).",
+  "quarters": [
+    { "q": "Q1", "months": [1, 2, 3], "theme": "Set the agenda", "focus": "Open the year with the 2027 outlook and TeamRed's point of view." },
+    { "q": "Q2", "months": [4, 5, 6], "theme": "Show the expertise", "focus": "Expert panels, masterclasses and practical how-to content." },
+    { "q": "Q3", "months": [7, 8, 9], "theme": "Prove the value", "focus": "Case studies, results and what's new in TeamRed's services." },
+    { "q": "Q4", "months": [10, 11, 12], "theme": "Close strong", "focus": "Best practices, partners, and a year-in-review that previews 2028." }
+  ],
+  "webinar_format": "45-minute session plus 15 minutes of Q&A, third Thursday of the month.",
+  "webinars": [
+    { "month": 1,  "date": "2027-01-21", "plan_topic": "2027 industry outlook",        "teamred_title": "2027 offensive security outlook: what attackers will test you on",               "service": "Red Team Assessment",                     "status": "proposed" },
+    { "month": 2,  "date": "2027-02-18", "plan_topic": "Product fundamentals",         "teamred_title": "VAPT fundamentals: how a penetration test really works (6-step method)",      "service": "Network Penetration Testing",     "status": "proposed" },
+    { "month": 3,  "date": "2027-03-18", "plan_topic": "Customer success story",       "teamred_title": "Anatomy of a pentest engagement (anonymised, client-approved story)",          "service": "Web Application Testing",         "status": "proposed", "note": "Needs a real engagement the client has approved for sharing; otherwise use a lab walkthrough." },
+    { "month": 4,  "date": "2027-04-15", "plan_topic": "Expert panel discussion",      "teamred_title": "Panel: red teaming vs penetration testing, which one do you need?",           "service": "Red Team Assessment",                     "status": "proposed" },
+    { "month": 5,  "date": "2027-05-20", "plan_topic": "How-to masterclass",           "teamred_title": "Masterclass: testing web apps and APIs the OWASP way",                         "service": "API Penetration Testing",            "status": "proposed" },
+    { "month": 6,  "date": "2027-06-17", "plan_topic": "Mid-year live Q&A",            "teamred_title": "Ask the pentesters: mid-year live Q&A",                                        "service": "Network Penetration Testing",     "status": "proposed" },
+    { "month": 7,  "date": "2027-07-15", "plan_topic": "Industry deep dive",           "teamred_title": "Deep dive: OT/SCADA security testing without stopping the plant",              "service": "OT/SCADA Security Assessment",       "status": "proposed" },
+    { "month": 8,  "date": "2027-08-19", "plan_topic": "Product roadmap update",       "teamred_title": "What's new at TeamRed: AI/LLM penetration testing",                            "service": "AI/LLM Penetration Testing",      "status": "proposed" },
+    { "month": 9,  "date": "2027-09-16", "plan_topic": "Live case study",              "teamred_title": "Live lab: from one phishing click to domain admin",                            "service": "Phishing Simulation",             "status": "proposed" },
+    { "month": 10, "date": "2027-10-21", "plan_topic": "Best-practice clinic",         "teamred_title": "Clinic: fixing pentest findings and passing the retest",                       "service": "Web Application Testing",         "status": "proposed" },
+    { "month": 11, "date": "2027-11-18", "plan_topic": "Partner showcase",             "teamred_title": "Partner showcase (partner to confirm)",                                        "service": "Cloud Security Assessment",       "status": "proposed" },
+    { "month": 12, "date": "2027-12-16", "plan_topic": "2027 review and 2028 preview", "teamred_title": "2027 in review and what to test in 2028",                                       "service": "Red Team Assessment",                     "status": "proposed" }
+  ]
+}
